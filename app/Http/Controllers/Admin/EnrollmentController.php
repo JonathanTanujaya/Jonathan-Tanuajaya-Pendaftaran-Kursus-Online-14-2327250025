@@ -20,7 +20,6 @@ class EnrollmentController extends Controller
 
         $enrollments = Enrollment::with([
             'user',
-            'verifier',
             'course' => fn ($query) => $query->withCount([
                 'enrollments as approved_enrollments_count' => fn ($q) => $q->where('status', VerificationStatus::APPROVED),
             ]),

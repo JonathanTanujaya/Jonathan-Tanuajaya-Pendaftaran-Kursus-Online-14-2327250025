@@ -7,28 +7,28 @@
 @endphp
 
 @if ($flashSuccess || $flashInfo || $flashWarning || $flashError || ! empty($validationErrors))
-    <div
-        id="kelasin-flash-messages"
-        class="sr-only"
-        aria-live="polite"
-        data-success="{{ $flashSuccess }}"
-        data-info="{{ $flashInfo }}"
-        data-warning="{{ $flashWarning }}"
-        data-error="{{ $flashError }}"
-    >
-        @if ($flashSuccess)<span>{{ $flashSuccess }}</span>@endif
-        @if ($flashInfo)<span>{{ $flashInfo }}</span>@endif
-        @if ($flashWarning)<span>{{ $flashWarning }}</span>@endif
-        @if ($flashError)<span>{{ $flashError }}</span>@endif
-        @foreach ($validationErrors as $validationError)
-            <span>{{ $validationError }}</span>
-        @endforeach
-    </div>
-
     @push('scripts')
         <script>
             document.addEventListener('DOMContentLoaded', () => {
                 if (!window.Swal) return;
+
+                const showToast = (icon, title) => window.Swal.fire({
+                    toast: true,
+                    position: 'top-end',
+                    icon,
+                    title,
+                    showConfirmButton: false,
+                    timer: 3500,
+                    timerProgressBar: true,
+                });
+
+                const showModal = (icon, title, text, confirmButtonText) => window.Swal.fire({
+                    icon,
+                    title,
+                    text,
+                    confirmButtonColor: '#465fff',
+                    confirmButtonText,
+                });
 
                 const success = @json($flashSuccess);
                 const info = @json($flashInfo);
@@ -36,53 +36,12 @@
                 const error = @json($flashError);
                 const validationErrors = @json($validationErrors);
 
-                if (success) {
-                    window.Swal.fire({
-                        toast: true,
-                        position: 'top-end',
-                        icon: 'success',
-                        title: success,
-                        showConfirmButton: false,
-                        timer: 3500,
-                        timerProgressBar: true,
-                    });
-                } else if (info) {
-                    window.Swal.fire({
-                        toast: true,
-                        position: 'top-end',
-                        icon: 'info',
-                        title: info,
-                        showConfirmButton: false,
-                        timer: 3500,
-                        timerProgressBar: true,
-                    });
-                }
+                if (success) showToast('success', success);
+                else if (info) showToast('info', info);
 
-                if (error) {
-                    window.Swal.fire({
-                        icon: 'error',
-                        title: 'Terjadi Kesalahan',
-                        text: error,
-                        confirmButtonColor: '#465fff',
-                        confirmButtonText: 'Tutup',
-                    });
-                } else if (warning) {
-                    window.Swal.fire({
-                        icon: 'warning',
-                        title: 'Perhatian',
-                        text: warning,
-                        confirmButtonColor: '#465fff',
-                        confirmButtonText: 'Mengerti',
-                    });
-                } else if (validationErrors.length > 0) {
-                    window.Swal.fire({
-                        icon: 'error',
-                        title: 'Validasi Gagal',
-                        text: validationErrors.join(' | '),
-                        confirmButtonColor: '#465fff',
-                        confirmButtonText: 'Perbaiki',
-                    });
-                }
+                if (error) showModal('error', 'Terjadi Kesalahan', error, 'Tutup');
+                else if (warning) showModal('warning', 'Perhatian', warning, 'Mengerti');
+                else if (validationErrors.length > 0) showModal('error', 'Validasi Gagal', validationErrors.join(' | '), 'Perbaiki');
             });
         </script>
     @endpush

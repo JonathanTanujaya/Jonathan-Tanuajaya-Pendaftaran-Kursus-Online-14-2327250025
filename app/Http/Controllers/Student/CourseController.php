@@ -19,10 +19,13 @@ class CourseController extends Controller
             ->latest()
             ->paginate(12);
 
-        $userEnrollments = $request->user()
-            ->enrollments()
-            ->get()
-            ->keyBy('course_id');
+        $userEnrollments = $courses->isEmpty()
+            ? collect()
+            : $request->user()
+                ->enrollments()
+                ->whereIn('course_id', $courses->pluck('id'))
+                ->get()
+                ->keyBy('course_id');
 
         return view('student.courses.index', compact('courses', 'userEnrollments'));
     }

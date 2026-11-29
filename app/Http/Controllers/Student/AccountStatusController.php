@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\ReapplyRequest;
 use App\Services\AccountVerificationService;
 use DomainException;
 use Illuminate\Http\RedirectResponse;
@@ -14,12 +13,12 @@ class AccountStatusController extends Controller
 {
     public function show(Request $request): View
     {
-        $user = $request->user()->load('verifier');
-
-        return view('student.account-status', compact('user'));
+        return view('student.account-status', [
+            'user' => $request->user(),
+        ]);
     }
 
-    public function reapply(ReapplyRequest $request, AccountVerificationService $accountVerificationService): RedirectResponse
+    public function reapply(Request $request, AccountVerificationService $accountVerificationService): RedirectResponse
     {
         try {
             $accountVerificationService->reapply($request->user());

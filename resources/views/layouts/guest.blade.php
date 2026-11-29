@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="h-full bg-gray-50 dark:bg-gray-900">
+<html lang="id" class="h-full bg-gray-50 dark:bg-gray-950">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,8 +14,10 @@
     </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-gray-50 text-gray-800 antialiased dark:bg-gray-900 dark:text-white/90" x-data>
-    @yield('content')
+<body class="min-h-screen bg-gray-50 text-gray-800 antialiased dark:bg-gray-950 dark:text-white/90" x-data>
+    <main>
+        @yield('content')
+    </main>
 
     <x-alert />
     @stack('scripts')

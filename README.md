@@ -1,4 +1,4 @@
-# [Judul Aplikasi]: Case [NN] [Nama Case]
+# Kelasin: Case 14 Pendaftaran Kursus Online
 
 > Asesmen Kompetensi Pengembang Web (Web Developer) | LSP UMDP | Batch 8
 > Asesor: Ahmad Farisi, M.Kom.
@@ -7,55 +7,64 @@
 
 | | |
 |---|---|
-| Nama | [Nama lengkap] |
-| NPM | [NPM] |
-| Case | [NN]: [Nama case] |
+| Nama | Jonathan Tanuajaya |
+| NPM | 2327250025 |
+| Case | 14: Pendaftaran Kursus Online |
 
 ## Deskripsi Aplikasi
 
-[Jelaskan singkat aplikasi yang dibangun, tujuan, dan aktor (Pelanggan/Admin).]
+Kelasin adalah aplikasi web pendaftaran kursus online dengan tiga tahapan verifikasi terstruktur untuk dua aktor: **Student** (calon peserta kursus) dan **Admin**. Sistem mengelola verifikasi akun peserta, pendaftaran kelas berbasis kuota, konfirmasi pembayaran dengan bukti transfer privat, serta pengumuman.
 
 ## Fitur Utama
 
-**Pelanggan**
-- [ ] Pendaftaran akun dan melihat status pendaftaran
-- [ ] Login
-- [ ] [Transaksi utama sesuai case]
-- [ ] Melihat status transaksi
-- [ ] Konfirmasi pembayaran
-- [ ] Melihat pengumuman
+**Student**
+- [x] Pendaftaran akun dan melihat status pendaftaran (termasuk pengajuan ulang jika ditolak)
+- [x] Login dan melihat daftar/detail kelas aktif serta pengumuman
+- [x] Pendaftaran kelas dan pengajuan ulang jika ditolak (khusus akun disetujui)
+- [x] Melihat status pendaftaran kelas dan pembayaran
+- [x] Konfirmasi pembayaran dan unggah ulang bukti transfer jika ditolak
 
 **Admin**
-- [ ] Login
-- [ ] Verifikasi pendaftaran akun (terima/tolak)
-- [ ] Verifikasi transaksi (terima/tolak)
-- [ ] Verifikasi pembayaran (terima/tolak)
-- [ ] Kelola pengumuman (tambah, ubah, hapus)
+- [x] Login dan ringkasan dashboard
+- [x] Verifikasi pendaftaran akun (terima/tolak dengan alasan)
+- [x] Verifikasi pendaftaran kelas (terima/tolak dengan cek ulang kuota)
+- [x] Verifikasi pembayaran (terima/tolak dan preview bukti transfer privat)
+- [x] Kelola pengumuman (tambah, ubah, hapus beserta gambar)
 
 ## Spesifikasi Teknis
 
 | Komponen | Versi / Keterangan |
 |---|---|
-| PHP | [versi] |
-| Laravel | [versi] |
-| Database | MySQL [versi], minimal 3 tabel |
-| Framework CSS | [Bootstrap/Tailwind/...] |
-| Library tambahan | [daftar library] |
+| PHP | 8.3+ (`ext-bcmath`) |
+| Laravel | 13.x (Blade, Session Auth) |
+| Database | MySQL (5 tabel domain) |
+| Framework CSS | Tailwind CSS v4 + Alpine.js |
+| Library tambahan | SweetAlert2, Pest PHP |
 
 ## Struktur Database
 
-[Daftar tabel dan relasinya, atau lampirkan gambar ERD.]
+Lima tabel domain utama:
+- `users`: data Admin dan Student beserta status verifikasi akun (`pending`, `approved`, `rejected`)
+- `courses`: katalog kelas aktif/nonaktif, harga, kuota, jadwal, thumbnail, dan URL video promosi
+- `enrollments`: pendaftaran Student ke kelas (unik per pasangan `user_id` + `course_id`)
+- `payments`: riwayat konfirmasi pembayaran dan path bukti transfer privat
+- `announcements`: pengumuman dari Admin beserta lampiran gambar opsional
+
+Detail skema dan ERD ada di [docs/DATABASE.md](docs/DATABASE.md).
 
 ## Instalasi
 
 ```bash
-git clone [url-repo-ini]
-cd [nama-folder]
+git clone <url-repo-ini>
+cd Jonathan-Tanuajaya-Pendaftaran-Kursus-Online-14-2327250025
 composer install
+npm install
 cp .env.example .env
 php artisan key:generate
-# atur koneksi database di .env
-php artisan migrate --seed
+# atur koneksi database MySQL di .env (DB_DATABASE=kelasin)
+php artisan migrate:fresh --seed
+php artisan storage:link
+npm run build
 php artisan serve
 ```
 
@@ -63,19 +72,18 @@ php artisan serve
 
 | Role | Email | Password |
 |---|---|---|
-| Admin | [email] | [password] |
-| Pelanggan | [email] | [password] |
+| Admin | `admin@kelasin.test` | `password` |
+| Student | `student@kelasin.test` | `password` |
 
 ## Dependensi
 
-[Daftar package Composer/NPM utama beserta fungsinya.]
+- **Composer**: `laravel/framework` (core MVC, Eloquent, auth, validasi), `laravel/tinker` (REPL), `pestphp/pest` & `pestphp/pest-plugin-laravel` (testing).
+- **NPM**: `@tailwindcss/vite` & `tailwindcss` (styling), `alpinejs` (interaktivitas ringan), `sweetalert2` (alert konfirmasi dan notifikasi).
 
-## Penggunaan AI
+### Animasi landing page
 
-| Tools AI | Dipakai untuk | Link percakapan |
-|---|---|---|
-| [ChatGPT/Claude/Gemini/...] | [mis. membuat migration, debugging] | [link share] |
+- `gsap` + ScrollTrigger: judul muncul per kata dan cylinder carousel kelas.
+- `motion`: animasi masuk komponen serta respons hover tombol.
+- `lenis`: smooth scroll yang disinkronkan dengan ticker GSAP.
 
-## Screenshot
-
-[Tambahkan screenshot halaman utama aplikasi.]
+Modul `resources/js/landing-motion.js` dimuat secara dinamis hanya pada landing page. Carousel memiliki tombol sebelumnya/berikutnya, keyboard panah kiri/kanan, dan mode Lihat Semua Kelas. Pada prefers-reduced-motion, halaman menggunakan scroll native dan katalog grid tanpa animasi. Katalog juga tetap dapat dibaca jika JavaScript tidak aktif atau jumlah kelas kurang dari tiga. Gambar tetap berupa placeholder sesuai permintaan.

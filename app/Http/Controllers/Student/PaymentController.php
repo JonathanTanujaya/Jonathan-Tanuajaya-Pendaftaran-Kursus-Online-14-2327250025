@@ -7,11 +7,11 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\PaymentRequest;
 use App\Models\Enrollment;
 use App\Models\Payment;
+use App\Services\FileUploadService;
 use App\Services\PaymentService;
 use DomainException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -57,15 +57,11 @@ class PaymentController extends Controller
             ->with('success', 'Konfirmasi pembayaran berhasil dikirim dan menunggu verifikasi Admin.');
     }
 
-    public function proof(Payment $payment): StreamedResponse
+    public function proof(Payment $payment, FileUploadService $fileUploadService): StreamedResponse
     {
         $payment->loadMissing('enrollment');
         Gate::authorize('viewProof', $payment);
 
-        if (! Storage::disk('local')->exists($payment->proof_path)) {
-            abort(404, 'Data tidak ditemukan.');
-        }
-
-        return Storage::disk('local')->response($payment->proof_path);
+        return $fileUploadService->streamPrivateProof($payment->proof_path);
     }
 }

@@ -76,21 +76,6 @@ class User extends Authenticatable
         return $this->belongsTo(self::class, 'verified_by');
     }
 
-    public function verifiedUsers(): HasMany
-    {
-        return $this->hasMany(self::class, 'verified_by');
-    }
-
-    public function verifiedEnrollments(): HasMany
-    {
-        return $this->hasMany(Enrollment::class, 'verified_by');
-    }
-
-    public function verifiedPayments(): HasMany
-    {
-        return $this->hasMany(Payment::class, 'verified_by');
-    }
-
     public function isAdmin(): bool
     {
         return $this->role === UserRole::ADMIN;

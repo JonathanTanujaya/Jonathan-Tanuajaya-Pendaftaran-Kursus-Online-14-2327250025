@@ -20,7 +20,6 @@ class AccountController extends Controller
         $statusFilter = VerificationStatus::tryFrom((string) $request->query('status'));
 
         $accounts = User::where('role', UserRole::STUDENT)
-            ->with('verifier')
             ->when($statusFilter, fn ($query) => $query->where('account_status', $statusFilter))
             ->latest()
             ->paginate(15)

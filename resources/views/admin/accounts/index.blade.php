@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Verifikasi Akun Peserta — Kelasin')
+@section('title', 'Verifikasi Akun Peserta | Kelasin')
 @section('page_title', 'Verifikasi Akun Peserta')
 
 @section('content')
@@ -8,50 +8,29 @@
         class="space-y-6"
         x-data="{
             rejectUrl: '',
-            rejectName: '',
+            rejectLabel: '',
             rejectModalOpen: false,
-            openReject(url, name) {
+            openReject(url, label) {
                 this.rejectUrl = url;
-                this.rejectName = name;
+                this.rejectLabel = label;
                 this.rejectModalOpen = true;
             }
         }"
     >
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-                <h1 class="text-xl font-bold text-gray-900 dark:text-white">Daftar Akun Student</h1>
-                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Setujui atau tolak pendaftaran akun calon peserta kursus.</p>
+                <h1 class="text-xl font-semibold text-gray-900 dark:text-white">Daftar Akun Student</h1>
+                <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Setujui atau tolak pendaftaran akun calon peserta kursus</p>
             </div>
 
-            <div class="flex flex-wrap gap-2">
-                @php
-                    $tabs = [
-                        null => 'Semua',
-                        'pending' => 'Menunggu Verifikasi',
-                        'approved' => 'Disetujui',
-                        'rejected' => 'Ditolak',
-                    ];
-                @endphp
-                @foreach ($tabs as $value => $label)
-                    <a
-                        href="{{ $value ? route('admin.accounts.index', ['status' => $value]) : route('admin.accounts.index') }}"
-                        @class([
-                            'rounded-lg px-3.5 py-2 text-xs font-medium transition',
-                            'bg-brand-500 text-white' => $statusFilter === $value,
-                            'border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300' => $statusFilter !== $value,
-                        ])
-                    >
-                        {{ $label }}
-                    </a>
-                @endforeach
-            </div>
+            <x-status-tabs route="admin.accounts.index" :status-filter="$statusFilter" />
         </div>
 
-        <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-theme-xs dark:border-gray-800 dark:bg-gray-900">
+        <div class="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-gray-200 text-sm dark:divide-gray-800">
                     <thead class="bg-gray-50 dark:bg-gray-800/60">
-                        <tr class="text-left text-xs font-medium tracking-wider text-gray-500 uppercase dark:text-gray-400">
+                        <tr class="text-left text-xs font-medium text-gray-600 dark:text-gray-300">
                             <th class="px-5 py-3.5">Peserta</th>
                             <th class="px-5 py-3.5">Telepon</th>
                             <th class="px-5 py-3.5">Status</th>
@@ -61,55 +40,56 @@
                     </thead>
                     <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
                         @forelse ($accounts as $account)
-                            <tr>
+                            <tr class="hover:bg-gray-50/70 dark:hover:bg-white/[0.02]">
                                 <td class="px-5 py-4">
                                     <p class="font-medium text-gray-900 dark:text-white">{{ $account->name }}</p>
-                                    <p class="text-xs text-gray-500 dark:text-gray-400">{{ $account->email }}</p>
+                                    <p class="text-xs text-gray-600 dark:text-gray-400">{{ $account->email }}</p>
                                 </td>
-                                <td class="px-5 py-4 text-gray-600 dark:text-gray-300">{{ $account->phone ?: '-' }}</td>
-                                <td class="px-5 py-4">
+                                <td class="px-5 py-4 whitespace-nowrap text-gray-600 tabular-nums dark:text-gray-300">{{ $account->phone ?: '-' }}</td>
+                                <td class="px-5 py-4 whitespace-nowrap">
                                     <x-status-badge :status="$account->account_status" />
                                 </td>
-                                <td class="max-w-xs px-5 py-4 text-xs text-gray-500 dark:text-gray-400">
+                                <td class="max-w-xs px-5 py-4 text-xs text-gray-600 dark:text-gray-400">
                                     @if ($account->account_status === \App\Enums\VerificationStatus::REJECTED && $account->rejection_reason)
-                                        <span class="text-error-600 dark:text-error-500">{{ $account->rejection_reason }}</span>
+                                        <span class="text-error-700 dark:text-error-400">{{ $account->rejection_reason }}</span>
                                     @elseif ($account->verified_at)
                                         Diverifikasi {{ $account->verified_at->translatedFormat('d M Y') }}
                                     @else
                                         -
                                     @endif
                                 </td>
-                                <td class="px-5 py-4 text-right">
+                                <td class="px-5 py-4 text-right whitespace-nowrap">
                                     @if ($account->account_status === \App\Enums\VerificationStatus::PENDING)
                                         <div class="inline-flex items-center gap-2">
-                                            <form method="POST" action="{{ route('admin.accounts.approve', $account) }}">
+                                            <form method="POST" action="{{ route('admin.accounts.approve', $account) }}" x-data="{ submitting: false }" @submit="submitting = true">
                                                 @csrf
                                                 @method('PATCH')
                                                 <button
                                                     type="submit"
-                                                    class="rounded-lg bg-success-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-success-700"
+                                                    :disabled="submitting"
+                                                    class="inline-flex min-h-11 items-center rounded-lg bg-success-700 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-success-800 disabled:opacity-60 sm:min-h-10"
                                                 >
-                                                    Setujui
+                                                    <span x-text="submitting ? 'Memproses...' : 'Setujui'">Setujui</span>
                                                 </button>
                                             </form>
 
                                             <button
                                                 type="button"
                                                 @click="openReject('{{ route('admin.accounts.reject', $account) }}', @js($account->name))"
-                                                class="rounded-lg bg-error-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-error-700"
+                                                class="inline-flex min-h-11 items-center rounded-lg bg-error-600 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-error-700 sm:min-h-10"
                                             >
                                                 Tolak
                                             </button>
                                         </div>
                                     @else
-                                        <span class="text-xs text-gray-400">Selesai</span>
+                                        <span class="text-xs text-gray-500 dark:text-gray-400">Selesai</span>
                                     @endif
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="px-5 py-8 text-center text-sm text-gray-500 dark:text-gray-400">
-                                    Tidak ada data akun peserta.
+                                <td colspan="5" class="px-5 py-8 text-center text-sm text-gray-600 dark:text-gray-400">
+                                    Tidak ada data akun peserta untuk filter ini.
                                 </td>
                             </tr>
                         @endforelse
@@ -124,61 +104,11 @@
             @endif
         </div>
 
-        {{-- Modal Penolakan --}}
-        <div
-            x-show="rejectModalOpen"
-            x-cloak
-            class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-        >
-            <div @click.outside="rejectModalOpen = false" class="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 shadow-theme-lg dark:border-gray-800 dark:bg-gray-900">
-                <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Tolak Akun Peserta</h2>
-                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                    Berikan alasan penolakan untuk <span class="font-medium text-gray-800 dark:text-white" x-text="rejectName"></span>.
-                </p>
-
-                <form
-                    method="POST"
-                    :action="rejectUrl"
-                    data-confirm="Apakah Anda yakin ingin menolak akun peserta ini?"
-                    data-confirm-title="Konfirmasi Penolakan"
-                    data-confirm-button="Ya, Tolak"
-                    class="mt-4 space-y-4"
-                >
-                    @csrf
-                    @method('PATCH')
-
-                    <div>
-                        <label for="rejection_reason" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                            Alasan Penolakan <span class="text-error-500">*</span>
-                        </label>
-                        <textarea
-                            id="rejection_reason"
-                            name="rejection_reason"
-                            rows="3"
-                            required
-                            minlength="5"
-                            placeholder="Contoh: Nomor telepon tidak aktif atau nama tidak sesuai identitas."
-                            class="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-800 focus:border-brand-300 focus:ring-3 focus:ring-brand-500/10 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-white"
-                        ></textarea>
-                    </div>
-
-                    <div class="flex justify-end gap-2">
-                        <button
-                            type="button"
-                            @click="rejectModalOpen = false"
-                            class="rounded-lg border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
-                        >
-                            Batal
-                        </button>
-                        <button
-                            type="submit"
-                            class="rounded-lg bg-error-600 px-4 py-2 text-sm font-medium text-white hover:bg-error-700"
-                        >
-                            Tolak Akun
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
+        <x-reject-modal
+            title="Tolak Akun Peserta"
+            confirm-text="Apakah Anda yakin ingin menolak akun peserta ini?"
+            placeholder="Contoh: Nomor telepon tidak aktif atau nama tidak sesuai identitas."
+            submit-label="Tolak Akun"
+        />
     </div>
 @endsection

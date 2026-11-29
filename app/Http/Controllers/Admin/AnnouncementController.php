@@ -7,7 +7,6 @@ use App\Http\Requests\AnnouncementRequest;
 use App\Models\Announcement;
 use App\Services\FileUploadService;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 use Throwable;
 
@@ -38,14 +37,12 @@ class AnnouncementController extends Controller
             : null;
 
         try {
-            DB::transaction(function () use ($request, $newImagePath): void {
-                Announcement::create([
-                    'admin_id' => $request->user()->id,
-                    'title' => $request->validated('title'),
-                    'content' => $request->validated('content'),
-                    'image_path' => $newImagePath,
-                ]);
-            });
+            Announcement::create([
+                'admin_id' => $request->user()->id,
+                'title' => $request->validated('title'),
+                'content' => $request->validated('content'),
+                'image_path' => $newImagePath,
+            ]);
         } catch (Throwable $e) {
             $this->fileUploadService->delete('public', $newImagePath);
             throw $e;
@@ -69,13 +66,11 @@ class AnnouncementController extends Controller
             : null;
 
         try {
-            DB::transaction(function () use ($request, $announcement, $newImagePath): void {
-                $announcement->update([
-                    'title' => $request->validated('title'),
-                    'content' => $request->validated('content'),
-                    'image_path' => $newImagePath ?? $announcement->image_path,
-                ]);
-            });
+            $announcement->update([
+                'title' => $request->validated('title'),
+                'content' => $request->validated('content'),
+                'image_path' => $newImagePath ?? $announcement->image_path,
+            ]);
         } catch (Throwable $e) {
             $this->fileUploadService->delete('public', $newImagePath);
             throw $e;

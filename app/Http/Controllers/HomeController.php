@@ -18,8 +18,7 @@ class HomeController extends Controller
             ->latest()
             ->get();
 
-        $announcements = Announcement::with('admin')
-            ->latest()
+        $announcements = Announcement::latest()
             ->take(3)
             ->get();
 

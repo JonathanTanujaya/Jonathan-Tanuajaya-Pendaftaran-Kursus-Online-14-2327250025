@@ -3,8 +3,6 @@
 namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\EnrollRequest;
-use App\Http\Requests\ReapplyRequest;
 use App\Models\Course;
 use App\Models\Enrollment;
 use App\Services\EnrollmentService;
@@ -27,7 +25,7 @@ class EnrollmentController extends Controller
         return view('student.enrollments.index', compact('enrollments'));
     }
 
-    public function store(EnrollRequest $request, Course $course, EnrollmentService $enrollmentService): RedirectResponse
+    public function store(Request $request, Course $course, EnrollmentService $enrollmentService): RedirectResponse
     {
         try {
             $enrollmentService->enroll($request->user(), $course);
@@ -40,7 +38,7 @@ class EnrollmentController extends Controller
             ->with('success', 'Pendaftaran kelas berhasil dikirim dan menunggu verifikasi Admin.');
     }
 
-    public function reapply(ReapplyRequest $request, Enrollment $enrollment, EnrollmentService $enrollmentService): RedirectResponse
+    public function reapply(Request $request, Enrollment $enrollment, EnrollmentService $enrollmentService): RedirectResponse
     {
         Gate::authorize('reapply', $enrollment);
 

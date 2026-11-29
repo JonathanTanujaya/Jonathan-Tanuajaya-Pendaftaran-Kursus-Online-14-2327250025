@@ -77,3 +77,8 @@ document.addEventListener('submit', (event) => {
 });
 
 Alpine.start();
+
+
+if (document.querySelector('.kelasin-landing')) {
+    import('./landing-motion').then(({ initLandingMotion }) => initLandingMotion());
+}

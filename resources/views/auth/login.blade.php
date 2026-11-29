@@ -1,92 +1,55 @@
 @extends('layouts.guest')
 
-@section('title', 'Masuk — ' . config('app.name', 'Kelasin'))
+@section('title', 'Masuk | ' . config('app.name', 'Kelasin'))
 
 @section('content')
-    <div class="flex min-h-screen flex-col lg:flex-row">
-        <div class="flex w-full flex-1 flex-col justify-center px-6 py-10 sm:px-10 lg:w-1/2">
-            <div class="mx-auto w-full max-w-md">
-                <a href="{{ route('home') }}" class="mb-8 inline-flex items-center gap-2 text-sm text-gray-500 transition hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300">
-                    &larr; Kembali ke Beranda
-                </a>
+    <div class="login-page">
+        <div class="login-shell">
+            <section class="login-form-panel" aria-labelledby="login-heading">
+                <a href="{{ route('home') }}" class="login-back">Kembali ke Beranda</a>
+                <div class="login-form-content">
+                    <a href="{{ route('home') }}" class="login-brand" aria-label="Kelasin, halaman beranda">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="11" fill="currentColor"/><path d="M12 11h7v18h-7V11Zm10 0h7l-7 9 7 9h-7l-7-9 7-9Z" fill="white"/></svg>
+                        <span>Kelasin</span>
+                    </a>
+                    <h1 id="login-heading">Selamat datang kembali.</h1>
+                    <p class="login-intro">Masuk dan lanjutkan langkah belajarmu.</p>
 
-                <div class="mb-6">
-                    <h1 class="text-title-sm font-semibold text-gray-900 dark:text-white">Masuk ke Kelasin</h1>
-                    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Masukkan email dan kata sandi akun Anda.</p>
-                </div>
-
-                <form method="POST" action="{{ route('login.store') }}" class="space-y-5">
-                    @csrf
-
-                    <div>
-                        <label for="email" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                            Email <span class="text-error-500">*</span>
-                        </label>
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            value="{{ old('email') }}"
-                            required
-                            autofocus
-                            placeholder="nama@contoh.com"
-                            class="h-11 w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:ring-3 focus:ring-brand-500/10 focus:outline-none dark:border-gray-700 dark:bg-gray-900 dark:text-white/90"
-                        >
-                        @error('email')
-                            <p class="mt-1 text-xs text-error-600 dark:text-error-500">{{ $message }}</p>
-                        @enderror
-                    </div>
-
-                    <div>
-                        <label for="password" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                            Kata Sandi <span class="text-error-500">*</span>
-                        </label>
-                        <div x-data="{ showPassword: false }" class="relative">
-                            <input
-                                :type="showPassword ? 'text' : 'password'"
-                                id="password"
-                                name="password"
-                                required
-                                placeholder="Masukkan kata sandi"
-                                class="h-11 w-full rounded-lg border border-gray-300 bg-white py-2.5 pr-16 pl-4 text-sm text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:ring-3 focus:ring-brand-500/10 focus:outline-none dark:border-gray-700 dark:bg-gray-900 dark:text-white/90"
-                            >
-                            <button
-                                type="button"
-                                @click="showPassword = !showPassword"
-                                class="absolute top-1/2 right-3 -translate-y-1/2 text-xs font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400"
-                            >
-                                <span x-text="showPassword ? 'Tutup' : 'Lihat'"></span>
-                            </button>
+                    <form method="POST" action="{{ route('login.store') }}" x-data="{ submitting: false, showPassword: false }" @submit="submitting = true">
+                        @csrf
+                        <div class="login-field">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" value="{{ old('email') }}" required autocomplete="email" placeholder="nama@contoh.com" @error('email') aria-invalid="true" aria-describedby="login-email-error" @enderror>
+                            @error('email')<p id="login-email-error" class="login-error">{{ $message }}</p>@enderror
                         </div>
-                        @error('password')
-                            <p class="mt-1 text-xs text-error-600 dark:text-error-500">{{ $message }}</p>
-                        @enderror
-                    </div>
+                        <div class="login-field">
+                            <label for="password">Kata sandi</label>
+                            <div class="login-password">
+                                <input type="password" :type="showPassword ? 'text' : 'password'" id="password" name="password" required autocomplete="current-password" placeholder="Masukkan kata sandi" @error('password') aria-invalid="true" aria-describedby="login-password-error" @enderror>
+                                <button type="button" @click="showPassword = !showPassword" :aria-label="showPassword ? 'Sembunyikan kata sandi' : 'Lihat kata sandi'" :aria-pressed="showPassword" aria-controls="password"><span x-text="showPassword ? 'Tutup' : 'Lihat'">Lihat</span></button>
+                            </div>
+                            @error('password')<p id="login-password-error" class="login-error">{{ $message }}</p>@enderror
+                        </div>
+                        <label class="login-remember" for="remember"><input id="remember" name="remember" type="checkbox" value="1" @checked(old('remember'))><span>Ingat saya</span></label>
+                        <button type="submit" class="login-submit" :disabled="submitting"><span x-text="submitting ? 'Memproses...' : 'Masuk'">Masuk</span></button>
+                    </form>
+                    <p class="login-register">Belum punya akun? <a href="{{ route('register') }}">Daftar Sekarang</a></p>
+                </div>
+                <p class="login-footer">&copy; {{ date('Y') }} Kelasin</p>
+            </section>
 
-                    <div class="flex items-center">
-                        <input id="remember" name="remember" type="checkbox" value="1" class="h-4 w-4 rounded border-gray-300 text-brand-500 focus:ring-brand-500">
-                        <label for="remember" class="ml-2 block text-sm text-gray-700 dark:text-gray-300">Ingat saya</label>
-                    </div>
-
-                    <button type="submit" class="flex h-11 w-full items-center justify-center rounded-lg bg-brand-500 px-4 text-sm font-medium text-white shadow-theme-xs transition hover:bg-brand-600">
-                        Masuk
-                    </button>
-                </form>
-
-                <p class="mt-5 text-center text-sm text-gray-600 sm:text-left dark:text-gray-400">
-                    Belum punya akun?
-                    <a href="{{ route('register') }}" class="font-medium text-brand-500 hover:text-brand-600 dark:text-brand-400">Daftar Sekarang</a>
-                </p>
-            </div>
-        </div>
-
-        <div class="hidden items-center justify-center bg-brand-950 p-12 text-white lg:flex lg:w-1/2">
-            <div class="max-w-sm text-center">
-                <div class="mb-3 text-3xl font-bold tracking-tight">Kelasin</div>
-                <p class="text-sm leading-relaxed text-brand-200">
-                    Platform pendaftaran kursus online dengan verifikasi akun, pemilihan kelas terstruktur, dan konfirmasi pembayaran yang transparan.
-                </p>
-            </div>
+            <aside class="login-visual" aria-label="Belajar bersama Kelasin">
+                {{-- Area foto kosong sesuai permintaan. Tambahkan img berkelas login-photo saat foto siap. --}}
+                <div class="login-mosaic" aria-hidden="true">
+                    <span class="mosaic-arch"></span><span class="mosaic-disc"></span><span></span><span class="mosaic-rings"></span>
+                    <span class="mosaic-quarter"></span><span></span><span class="mosaic-arch"></span><span></span>
+                    <span></span><span class="mosaic-rings"></span><span></span><span class="mosaic-disc"></span>
+                    <span class="mosaic-disc"></span><span></span><span class="mosaic-quarter"></span><span></span>
+                    <span class="mosaic-quarter"></span><span class="mosaic-arch"></span><span></span><span class="mosaic-rings"></span>
+                </div>
+                <div class="login-visual-copy"><span>Ruang untuk bertumbuh.</span><h2>Kemampuan baru,<br>dimulai dari kamu.</h2><p>Temukan kelas yang sesuai minatmu.<br>Mulai langkah berikutnya bersama Kelasin.</p></div>
+                <span class="login-visual-caption">Belajar bersama Kelasin</span>
+            </aside>
         </div>
     </div>
 @endsection

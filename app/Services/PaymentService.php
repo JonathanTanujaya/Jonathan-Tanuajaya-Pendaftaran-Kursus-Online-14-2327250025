@@ -22,10 +22,10 @@ class PaymentService
      */
     public function submit(User $student, Enrollment $enrollment, array $data, UploadedFile $proofFile): Payment
     {
-        $proofPath = $this->fileUploadService->storePrivateProof($proofFile);
+        $proofPath = null;
 
         try {
-            return DB::transaction(function () use ($student, $enrollment, $data, $proofPath): Payment {
+            return DB::transaction(function () use ($student, $enrollment, $data, $proofFile, &$proofPath): Payment {
                 $lockedEnrollment = Enrollment::whereKey($enrollment->id)
                     ->with('course')
                     ->lockForUpdate()
@@ -50,6 +50,8 @@ class PaymentService
                 if (bccomp((string) $data['amount'], (string) $lockedEnrollment->course->price, 2) !== 0) {
                     throw new DomainException('Nominal pembayaran harus sama persis dengan harga kelas.');
                 }
+
+                $proofPath = $this->fileUploadService->storePrivateProof($proofFile);
 
                 return Payment::create([
                     'enrollment_id' => $lockedEnrollment->id,

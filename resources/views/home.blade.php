@@ -1,36 +1,46 @@
 @extends('layouts.guest')
 
-@section('title', 'Kelasin — Platform Pendaftaran Kursus Online')
+@section('title', 'Kelasin | Mulai Belajar, Tingkatkan Kemampuanmu')
 
 @section('content')
-    <div class="min-h-screen bg-gray-50 dark:bg-gray-900">
-        {{-- Navbar --}}
-        <header class="sticky top-0 z-30 border-b border-gray-200 bg-white/95 backdrop-blur-xs dark:border-gray-800 dark:bg-gray-900/95">
-            <div class="mx-auto flex h-16 max-w-(--breakpoint-xl) items-center justify-between px-4 sm:px-6 lg:px-8">
-                <a href="{{ route('home') }}" class="flex items-center gap-2.5">
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-500 text-base font-bold text-white">
-                        K
+    @php
+        $startUrl = auth()->check()
+            ? (auth()->user()->isAdmin() ? route('admin.dashboard') : route('student.dashboard'))
+            : route('register');
+        $startLabel = auth()->check() ? 'Buka Dashboard' : 'Daftar Sekarang';
+    @endphp
+    <div class="kelasin-landing" x-data="{ mobileNavOpen: false }" @keydown.escape.window="mobileNavOpen = false">
+        <header class="sticky top-0 z-30 border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
+            <div class="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-4 sm:px-6 lg:px-8">
+                <a href="{{ route('home') }}" class="flex items-center gap-2.5 rounded-lg">
+                    <span class="flex size-8 items-center justify-center rounded-lg bg-brand-600 text-white">
+                        <svg width="18" height="18" class="size-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6.75A2.75 2.75 0 0 1 6.75 4h10.5A2.75 2.75 0 0 1 20 6.75v10.5A2.75 2.75 0 0 1 17.25 20H6.75A2.75 2.75 0 0 1 4 17.25V6.75Zm4.5 2.75h7m-7 3.5h7m-7 3.5h4.5" />
+                        </svg>
                     </span>
-                    <span class="text-xl font-bold tracking-tight text-gray-900 dark:text-white">Kelasin</span>
+                    <span class="text-lg font-semibold tracking-tight text-gray-900 dark:text-white">Kelasin</span>
                 </a>
 
-                <nav class="hidden items-center gap-6 text-sm font-medium text-gray-600 md:flex dark:text-gray-300">
-                    <a href="#kelas" class="transition hover:text-brand-500">Daftar Kelas</a>
-                    <a href="#video-promosi" class="transition hover:text-brand-500">Video Promosi</a>
-                    <a href="#pengumuman" class="transition hover:text-brand-500">Pengumuman</a>
+                <nav aria-label="Navigasi beranda" class="hidden items-center gap-6 text-sm font-medium text-gray-600 md:flex dark:text-gray-300">
+                    <a href="#beranda" class="transition-colors hover:text-gray-900 dark:hover:text-white">Beranda</a>
+                    <a href="#kelas" class="transition-colors hover:text-gray-900 dark:hover:text-white">Daftar Kelas</a>
+                    @if ($promoCourse)
+                        <a href="#video-promosi" class="transition-colors hover:text-gray-900 dark:hover:text-white">Video Promosi</a>
+                    @endif
+                    <a href="#pengumuman" class="transition-colors hover:text-gray-900 dark:hover:text-white">Pengumuman</a>
                 </nav>
 
-                <div class="flex items-center gap-2.5">
+                <div class="flex items-center gap-2">
                     <button
                         type="button"
                         @click="$store.theme.toggle()"
                         aria-label="Ubah tema"
-                        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-gray-600 transition hover:bg-gray-100 dark:border-gray-800 dark:text-gray-300 dark:hover:bg-gray-800"
+                        class="inline-flex size-11 items-center justify-center rounded-lg border border-gray-200 text-gray-600 transition-colors hover:bg-gray-100 sm:size-10 dark:border-gray-800 dark:text-gray-300 dark:hover:bg-gray-800"
                     >
-                        <svg x-show="$store.theme.theme === 'dark'" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <svg x-show="$store.theme.theme === 'dark'" width="18" height="18" class="size-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true" x-cloak>
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364-1.414-1.414M7.05 7.05 5.636 5.636m12.728 0-1.414 1.414M7.05 16.95l-1.414 1.414M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" />
                         </svg>
-                        <svg x-show="$store.theme.theme !== 'dark'" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <svg x-show="$store.theme.theme !== 'dark'" width="18" height="18" class="size-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
                         </svg>
                     </button>
@@ -38,261 +48,195 @@
                     @auth
                         <a
                             href="{{ auth()->user()->isAdmin() ? route('admin.dashboard') : route('student.dashboard') }}"
-                            class="rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white shadow-theme-xs transition hover:bg-brand-600"
+                            class="inline-flex min-h-10 items-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-700"
                         >
                             Dashboard
                         </a>
                     @else
                         <a
                             href="{{ route('login') }}"
-                            class="rounded-lg border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-100 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
+                            class="hidden min-h-10 items-center rounded-lg px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 sm:inline-flex dark:text-gray-200 dark:hover:bg-gray-800"
                         >
                             Masuk
                         </a>
                         <a
                             href="{{ route('register') }}"
-                            class="rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white shadow-theme-xs transition hover:bg-brand-600"
+                            class="inline-flex min-h-10 items-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-700"
                         >
                             Daftar
                         </a>
                     @endauth
+
+                    <button
+                        type="button"
+                        @click="mobileNavOpen = !mobileNavOpen"
+                        :aria-expanded="mobileNavOpen"
+                        aria-label="Buka menu navigasi"
+                        class="inline-flex size-11 items-center justify-center rounded-lg border border-gray-200 text-gray-600 transition-colors hover:bg-gray-100 md:hidden dark:border-gray-800 dark:text-gray-300 dark:hover:bg-gray-800"
+                    >
+                        <svg x-show="!mobileNavOpen" width="20" height="20" class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg x-show="mobileNavOpen" width="20" height="20" class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true" x-cloak>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                        </svg>
+                    </button>
                 </div>
+            </div>
+
+            <div x-show="mobileNavOpen" x-transition x-cloak class="border-t border-gray-200 bg-white px-4 py-3 md:hidden dark:border-gray-800 dark:bg-gray-900">
+                <nav aria-label="Navigasi mobile" class="flex flex-col gap-1 text-sm font-medium text-gray-700 dark:text-gray-200">
+                    <a href="#beranda" @click="mobileNavOpen = false" class="flex min-h-11 items-center rounded-lg px-3 hover:bg-gray-100 dark:hover:bg-gray-800">Beranda</a>
+                    <a href="#kelas" @click="mobileNavOpen = false" class="flex min-h-11 items-center rounded-lg px-3 hover:bg-gray-100 dark:hover:bg-gray-800">Daftar Kelas</a>
+                    @if ($promoCourse)
+                        <a href="#video-promosi" @click="mobileNavOpen = false" class="flex min-h-11 items-center rounded-lg px-3 hover:bg-gray-100 dark:hover:bg-gray-800">Video Promosi</a>
+                    @endif
+                    <a href="#pengumuman" @click="mobileNavOpen = false" class="flex min-h-11 items-center rounded-lg px-3 hover:bg-gray-100 dark:hover:bg-gray-800">Pengumuman</a>
+                    @guest
+                        <a href="{{ route('login') }}" class="flex min-h-11 items-center rounded-lg px-3 text-brand-600 hover:bg-gray-100 sm:hidden dark:text-brand-400 dark:hover:bg-gray-800">Masuk ke Akun</a>
+                    @endguest
+                </nav>
             </div>
         </header>
 
-        {{-- Hero --}}
-        <section class="border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
-            <div class="mx-auto grid max-w-(--breakpoint-xl) grid-cols-1 items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-20">
-                <div class="lg:col-span-7">
-                    <span class="inline-flex items-center rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-600 dark:bg-brand-500/15 dark:text-brand-400">
-                        Pendaftaran Kursus Online Terstruktur
-                    </span>
-                    <h1 class="mt-4 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl dark:text-white">
-                        Tingkatkan Keahlian Digital Bersama <span class="text-brand-500">Kelasin</span>
-                    </h1>
-                    <p class="mt-4 max-w-2xl text-base leading-relaxed text-gray-600 dark:text-gray-300">
-                        Pilih kelas sesuai minat Anda, ikuti proses verifikasi akun dan kuota secara transparan, serta konfirmasi pembayaran dengan mudah dalam satu platform.
-                    </p>
 
-                    <div class="mt-8 flex flex-wrap gap-3">
-                        <a
-                            href="{{ auth()->check() ? (auth()->user()->isAdmin() ? route('admin.dashboard') : route('student.dashboard')) : route('register') }}"
-                            class="rounded-lg bg-brand-500 px-6 py-3 text-sm font-medium text-white shadow-theme-sm transition hover:bg-brand-600"
-                        >
-                            {{ auth()->check() ? 'Buka Dashboard' : 'Mulai Daftar Sekarang' }}
-                        </a>
-                        <a
-                            href="#kelas"
-                            class="rounded-lg border border-gray-200 bg-white px-6 py-3 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
-                        >
-                            Jelajahi Kelas
-                        </a>
-                    </div>
+        <section id="beranda" class="landing-container landing-hero">
+            <div class="landing-hero-copy">
+                <h1>Mulai Belajar, Tingkatkan Kemampuanmu.</h1>
+                <p>Temukan kelas sesuai minatmu dan kembangkan keterampilan bersama Kelasin.</p>
+                <div class="landing-actions">
+                    <a href="#kelas" class="landing-button">Jelajahi Kelas</a>
+                    <a href="{{ $startUrl }}" class="landing-text-link">{{ $startLabel }}</a>
                 </div>
+                <p class="landing-hero-note">Dari rasa ingin tahu, jadi kemampuan baru.</p>
+            </div>
+            {{-- Isi src pada komponen ini ketika foto hero sudah tersedia. --}}
+            <x-landing-media class="landing-hero-image" />
+        </section>
 
-                <div class="lg:col-span-5">
-                    <div class="rounded-2xl border border-gray-200 bg-gray-50 p-6 shadow-theme-sm dark:border-gray-800 dark:bg-gray-800/60">
-                        <h2 class="text-base font-semibold text-gray-900 dark:text-white">Alur Pendaftaran 3 Tahap</h2>
-                        <ol class="mt-4 space-y-4">
-                            <li class="flex gap-3">
-                                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-500 text-xs font-semibold text-white">1</span>
-                                <div>
-                                    <p class="text-sm font-medium text-gray-900 dark:text-white">Registrasi & Verifikasi Akun</p>
-                                    <p class="text-xs text-gray-500 dark:text-gray-400">Buat akun Student dan tunggu persetujuan Admin.</p>
-                                </div>
-                            </li>
-                            <li class="flex gap-3">
-                                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-500 text-xs font-semibold text-white">2</span>
-                                <div>
-                                    <p class="text-sm font-medium text-gray-900 dark:text-white">Pilih & Verifikasi Kelas</p>
-                                    <p class="text-xs text-gray-500 dark:text-gray-400">Daftar kelas aktif yang masih memiliki kuota tersedia.</p>
-                                </div>
-                            </li>
-                            <li class="flex gap-3">
-                                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-500 text-xs font-semibold text-white">3</span>
-                                <div>
-                                    <p class="text-sm font-medium text-gray-900 dark:text-white">Konfirmasi Pembayaran</p>
-                                    <p class="text-xs text-gray-500 dark:text-gray-400">Unggah bukti transfer sesuai harga kelas hingga dinyatakan lunas.</p>
-                                </div>
-                            </li>
-                        </ol>
-                    </div>
-                </div>
+        <section class="landing-container landing-highlights" aria-label="Informasi kelas dan pendaftaran">
+            <div class="landing-highlight landing-lilac">
+                <strong>{{ $courses->count() }}</strong>
+                <h2>Kelas untuk dijelajahi</h2>
+                <p>Temukan materi yang sesuai dengan minatmu.</p>
+            </div>
+            <div class="landing-highlight landing-peach">
+                <strong>{{ $courses->sum(fn ($course) => $course->remainingQuota()) }}</strong>
+                <h2>Kursi tersedia</h2>
+                <p>Kuota diperbarui saat pendaftaran disetujui.</p>
+            </div>
+            <div class="landing-highlight landing-blue">
+                <strong>3 tahap</strong>
+                <h2>Pendaftaran yang jelas</h2>
+                <p>Verifikasi akun, pendaftaran kelas, lalu pembayaran.</p>
             </div>
         </section>
 
-        {{-- Daftar Kelas Aktif --}}
-        <section id="kelas" class="mx-auto max-w-(--breakpoint-xl) px-4 py-14 sm:px-6 lg:px-8">
-            <div class="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-                <div>
-                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Daftar Kelas Tersedia</h2>
-                    <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Pilih kelas aktif sesuai jadwal dan kuota yang tersedia.</p>
-                </div>
+        <section id="kelas" class="landing-container landing-section">
+            <div class="landing-section-heading">
+                <h2>Temukan Kelas Pilihanmu</h2>
+                <p>Kenali materinya, sesuaikan jadwalnya, dan mulai langkah belajarmu.</p>
             </div>
-
-            @if ($courses->isEmpty())
-                <div class="rounded-2xl border border-gray-200 bg-white p-10 text-center text-sm text-gray-500 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-400">
-                    Belum ada kelas aktif yang tersedia saat ini.
-                </div>
-            @else
-                <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                    @foreach ($courses as $course)
-                        @php
-                            $remaining = $course->remainingQuota();
-                        @endphp
-                        <article class="flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-theme-xs transition hover:shadow-theme-md dark:border-gray-800 dark:bg-gray-900">
-                            <div class="aspect-video w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
-                                @if ($course->thumbnail_path)
-                                    <img
-                                        src="{{ Storage::url($course->thumbnail_path) }}"
-                                        alt="{{ $course->name }}"
-                                        class="h-full w-full object-cover"
-                                    >
+            <div class="landing-carousel" role="region" aria-label="Pilihan kelas" data-course-carousel>
+            <div class="landing-carousel-stage" tabindex="0" aria-label="Daftar kelas, geser horizontal untuk menjelajahi" data-lenis-prevent>
+            <div class="landing-marquee-track">
+            <div class="landing-courses" id="landing-course-list">
+                @forelse ($courses as $course)
+                    <article class="landing-course">
+                        {{-- Foto kelas sengaja kosong; nanti gunakan :src="Storage::url($course->thumbnail_path)". --}}
+                        <x-landing-media class="landing-course-image" />
+                        <div class="landing-course-body">
+                            <h3>{{ $course->name }}</h3>
+                            <p class="landing-course-description">{{ Str::limit($course->description, 120) }}</p>
+                            <dl class="landing-course-details">
+                                <div><dt>Jadwal</dt><dd>{{ $course->schedule }}</dd></div>
+                                <div><dt>Kuota</dt><dd>{{ $course->remainingQuota() }} kursi tersedia</dd></div>
+                            </dl>
+                            <div class="landing-course-bottom">
+                                <span class="landing-price">Rp {{ number_format((float) $course->price, 0, ',', '.') }}</span>
+                                @auth
+                                    <a class="landing-text-link" href="{{ auth()->user()->isStudent() ? route('student.courses.show', $course) : route('admin.dashboard') }}">{{ auth()->user()->isStudent() ? 'Lihat Kelas' : 'Panel Admin' }}<span class="sr-only">: {{ $course->name }}</span></a>
                                 @else
-                                    <div class="flex h-full w-full items-center justify-center bg-brand-50 text-sm font-semibold text-brand-600 dark:bg-brand-500/10 dark:text-brand-400">
-                                        {{ $course->name }}
-                                    </div>
-                                @endif
+                                    <a class="landing-text-link" href="{{ route('login') }}">Masuk untuk Mendaftar<span class="sr-only">: {{ $course->name }}</span></a>
+                                @endauth
                             </div>
-
-                            <div class="flex flex-1 flex-col p-5">
-                                <div class="flex items-center justify-between gap-2">
-                                    <x-status-badge :status="$course->status" />
-                                    <span class="text-xs font-medium text-gray-500 dark:text-gray-400">
-                                        Sisa Kuota: {{ $remaining }} / {{ $course->quota }}
-                                    </span>
-                                </div>
-
-                                <h3 class="mt-3 text-lg font-semibold text-gray-900 dark:text-white">
-                                    {{ $course->name }}
-                                </h3>
-                                <p class="mt-2 line-clamp-3 flex-1 text-sm text-gray-600 dark:text-gray-400">
-                                    {{ $course->description }}
-                                </p>
-
-                                <div class="mt-4 space-y-1.5 border-t border-gray-100 pt-4 text-xs text-gray-500 dark:border-gray-800 dark:text-gray-400">
-                                    <p><span class="font-medium text-gray-700 dark:text-gray-300">Jadwal:</span> {{ $course->schedule }}</p>
-                                    <p class="text-base font-bold text-brand-600 dark:text-brand-400">
-                                        Rp {{ number_format((float) $course->price, 0, ',', '.') }}
-                                    </p>
-                                </div>
-
-                                <div class="mt-4">
-                                    @auth
-                                        @if (auth()->user()->isStudent() && Route::has('student.courses.show'))
-                                            <a
-                                                href="{{ route('student.courses.show', $course) }}"
-                                                class="flex w-full items-center justify-center rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-brand-600"
-                                            >
-                                                Lihat Detail Kelas
-                                            </a>
-                                        @elseif (auth()->user()->isStudent())
-                                            <a
-                                                href="{{ route('student.dashboard') }}"
-                                                class="flex w-full items-center justify-center rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-brand-600"
-                                            >
-                                                Ke Dashboard Student
-                                            </a>
-                                        @else
-                                            <a
-                                                href="{{ route('admin.dashboard') }}"
-                                                class="flex w-full items-center justify-center rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
-                                            >
-                                                Kelola via Panel Admin
-                                            </a>
-                                        @endif
-                                    @else
-                                        <a
-                                            href="{{ route('login') }}"
-                                            class="flex w-full items-center justify-center rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-brand-600"
-                                        >
-                                            Masuk untuk Mendaftar
-                                        </a>
-                                    @endauth
-                                </div>
-                            </div>
-                        </article>
-                    @endforeach
-                </div>
-            @endif
+                        </div>
+                    </article>
+                @empty
+                    <p class="landing-empty">Belum ada kelas aktif yang tersedia saat ini.</p>
+                @endforelse
+            </div>
+            </div>
+            </div>
+            <span data-marquee-pause hidden></span>
+            </div>
         </section>
 
-        {{-- Video Promosi --}}
-        @if ($promoCourse)
-            <section id="video-promosi" class="border-y border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
-                <div class="mx-auto grid max-w-(--breakpoint-xl) grid-cols-1 items-center gap-8 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-8">
-                    <div class="lg:col-span-5">
-                        <span class="text-xs font-semibold tracking-wider text-brand-500 uppercase">Video Promosi</span>
-                        <h2 class="mt-2 text-2xl font-bold text-gray-900 dark:text-white">
-                            Cuplikan Materi: {{ $promoCourse->name }}
-                        </h2>
-                        <p class="mt-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-                            {{ $promoCourse->description }}
-                        </p>
-                        <p class="mt-4 text-xs text-gray-500 dark:text-gray-400">
-                            Jadwal: {{ $promoCourse->schedule }}
-                        </p>
-                    </div>
+        <section class="landing-container landing-process landing-section">
+            <div class="landing-process-intro">
+                <h2>Langkah kecil.<br>Kesempatan baru.</h2>
+                <p>Ikuti tiga tahap berikut untuk memulai. Status setiap pengajuan dapat kamu lihat di dashboard.</p>
+            </div>
+            <ol class="landing-steps">
+                <li><span aria-hidden="true">01</span><div><h3>Registrasi dan Verifikasi Akun</h3><p>Buat akun peserta dan tunggu verifikasi admin sebelum mendaftar kelas.</p></div></li>
+                <li><span aria-hidden="true">02</span><div><h3>Pilih dan Daftar Kelas</h3><p>Temukan kelas yang kamu minati. Kursi ditetapkan setelah pendaftaran disetujui.</p></div></li>
+                <li><span aria-hidden="true">03</span><div><h3>Pembayaran dan Konfirmasi</h3><p>Lakukan pembayaran sesuai harga kelas, lalu unggah bukti transfer untuk diverifikasi.</p></div></li>
+            </ol>
+        </section>
 
-                    <div class="lg:col-span-7">
-                        <div class="aspect-video w-full overflow-hidden rounded-2xl border border-gray-200 bg-gray-950 shadow-theme-md dark:border-gray-800">
-                            <iframe
-                                src="{{ $promoCourse->video_url }}"
-                                title="Video Promosi {{ $promoCourse->name }}"
-                                class="h-full w-full"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowfullscreen
-                            ></iframe>
-                        </div>
+        @if ($promoCourse)
+            <section id="video-promosi" class="landing-container landing-section">
+                <div class="landing-feature">
+                    <div class="landing-video">
+                        <iframe src="{{ $promoCourse->video_url }}" title="Video Promosi {{ $promoCourse->name }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="landing-feature-copy">
+                        <h2>Kenali Materi Sebelum Mendaftar</h2>
+                        <h3>{{ $promoCourse->name }}</h3>
+                        <p>{{ Str::limit($promoCourse->description, 240) }}</p>
+                        <p class="landing-feature-schedule">{{ $promoCourse->schedule }}</p>
+                        <a href="#kelas" class="landing-text-link">Lihat Pilihan Kelas</a>
                     </div>
                 </div>
             </section>
         @endif
 
-        {{-- Pengumuman Terbaru --}}
-        <section id="pengumuman" class="mx-auto max-w-(--breakpoint-xl) px-4 py-14 sm:px-6 lg:px-8">
-            <div class="mb-8">
-                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Pengumuman Terbaru</h2>
-                <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Informasi penting seputar jadwal pendaftaran dan verifikasi Kelasin.</p>
+        <section id="pengumuman" class="landing-container landing-section">
+            <div class="landing-section-heading landing-heading-left">
+                <h2>Kabar Terbaru dari Kelasin</h2>
+                <p>Informasi pendaftaran, jadwal, dan kegiatan yang perlu kamu tahu.</p>
             </div>
-
-            @if ($announcements->isEmpty())
-                <div class="rounded-2xl border border-gray-200 bg-white p-8 text-center text-sm text-gray-500 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-400">
-                    Belum ada pengumuman terbaru.
-                </div>
-            @else
-                <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-                    @foreach ($announcements as $announcement)
-                        <article class="flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-theme-xs dark:border-gray-800 dark:bg-gray-900">
-                            @if ($announcement->image_path)
-                                <div class="aspect-video w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
-                                    <img
-                                        src="{{ Storage::url($announcement->image_path) }}"
-                                        alt="{{ $announcement->title }}"
-                                        class="h-full w-full object-cover"
-                                    >
-                                </div>
-                            @endif
-
-                            <div class="flex flex-1 flex-col p-5">
-                                <span class="text-xs text-gray-500 dark:text-gray-400">
-                                    {{ $announcement->created_at?->translatedFormat('d M Y') }}
-                                </span>
-                                <h3 class="mt-2 text-base font-semibold text-gray-900 dark:text-white">
-                                    {{ $announcement->title }}
-                                </h3>
-                                <p class="mt-2 line-clamp-3 flex-1 text-sm text-gray-600 dark:text-gray-400">
-                                    {{ $announcement->content }}
-                                </p>
-                            </div>
-                        </article>
-                    @endforeach
-                </div>
-            @endif
+            <div class="landing-news">
+                @forelse ($announcements as $announcement)
+                    <article>
+                        <x-landing-media class="landing-news-image" />
+                        <time datetime="{{ $announcement->created_at?->toDateString() }}">{{ $announcement->created_at?->translatedFormat('d M Y') }}</time>
+                        <h3>{{ $announcement->title }}</h3>
+                        <p>{{ Str::limit($announcement->content, 210) }}</p>
+                    </article>
+                @empty
+                    <p class="landing-empty">Belum ada pengumuman terbaru.</p>
+                @endforelse
+            </div>
         </section>
 
-        <footer class="border-t border-gray-200 bg-white py-6 text-center text-xs text-gray-500 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-400">
-            &copy; {{ date('Y') }} Kelasin. Aplikasi Pendaftaran Kursus Online.
+        <section class="landing-container landing-section">
+            <div class="landing-final">
+                <div>
+                    <h2>Siap Memulai Perjalanan Belajarmu?</h2>
+                    <p>Pilih kelas yang sesuai dengan minatmu dan mulai tingkatkan kemampuan bersama Kelasin.</p>
+                    <a href="{{ $startUrl }}" class="landing-button">{{ $startLabel }}</a>
+                </div>
+                <x-landing-media class="landing-final-image" />
+            </div>
+        </section>
+
+        <footer class="landing-container landing-footer">
+            <div class="landing-footer-top">
+                <div><a href="{{ route('home') }}" class="landing-logo">Kelasin</a><p>Tempat menemukan kelas<br>dan memulai kemampuan baru.</p></div>
+                <nav aria-label="Navigasi footer"><a href="#beranda">Beranda</a><a href="#kelas">Daftar Kelas</a>@if ($promoCourse)<a href="#video-promosi">Video Promosi</a>@endif<a href="#pengumuman">Pengumuman</a></nav>
+            </div>
+            <p class="landing-copyright">&copy; {{ date('Y') }} Kelasin. Aplikasi Pendaftaran Kursus Online.</p>
         </footer>
     </div>
 @endsection
