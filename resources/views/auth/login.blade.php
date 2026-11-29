@@ -9,8 +9,7 @@
                 <a href="{{ route('home') }}" class="login-back">Kembali ke Beranda</a>
                 <div class="login-form-content">
                     <a href="{{ route('home') }}" class="login-brand" aria-label="Kelasin, halaman beranda">
-                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="11" fill="currentColor"/><path d="M12 11h7v18h-7V11Zm10 0h7l-7 9 7 9h-7l-7-9 7-9Z" fill="white"/></svg>
-                        <span>Kelasin</span>
+                        <img src="{{ asset('images/logo.png') }}" alt="Kelasin" class="h-9 w-auto dark:rounded-lg dark:bg-white/95 dark:px-2.5 dark:py-1">
                     </a>
                     <h1 id="login-heading">Selamat datang kembali.</h1>
                     <p class="login-intro">Masuk dan lanjutkan langkah belajarmu.</p>

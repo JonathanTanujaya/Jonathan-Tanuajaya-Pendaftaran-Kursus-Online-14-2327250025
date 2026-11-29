@@ -1,0 +1,27 @@
+.payment-page { padding-block: 0 12px; }
+.payment-course-icon { display: flex; flex-shrink: 0; width: 56px; height: 52px; align-items: center; justify-content: center; color: #3641f5; background: #f0efff; border-radius: 10px; }
+.payment-summary-price { border-left: 1px solid #e4e7ec; padding-left: 36px; min-width: 240px; }
+.payment-summary-price p:first-child { font-size: .875rem; margin-bottom: 4px; }
+.payment-summary-price p:last-child { font-size: 1.625rem; line-height: 1.2; }
+.payment-amount { position: relative; }
+.payment-amount input[readonly] { background: #f2f4f7; padding-right: 44px; }
+.payment-amount > svg { position: absolute; right: 14px; top: 12px; color: #667085; pointer-events: none; }
+.payment-page input:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }
+.payment-upload { border: 1px dashed #98a2b3; border-radius: 12px; padding: 10px 16px; display: flex; align-items: center; gap: 24px; min-height: 72px; }
+.payment-upload-picker { position: relative; display: flex; align-items: center; gap: 24px; min-height: 48px; flex: 1; }
+.payment-upload-picker > svg { color: #3641f5; flex-shrink: 0; }
+.payment-upload-picker input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.payment-upload-picker:focus-within { outline: 2px solid #6366f1; outline-offset: 6px; border-radius: 4px; }
+.payment-file { display: flex; align-items: center; gap: 14px; padding: 8px; border-radius: 10px; background: #f9fafb; flex: 1; min-width: 0; }
+.payment-file-icon { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; background: #ecebff; color: #3641f5; border-radius: 8px; }
+.payment-file-remove { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; color: #475467; border-radius: 6px; }
+.payment-file-remove:hover { background: #e4e7ec; }
+.payment-upload-note { display: flex; align-items: flex-start; gap: 10px; padding-top: 12px; border-top: 1px solid #e4e7ec; color: #667085; font-size: .875rem; line-height: 1.5; }
+.payment-upload-note svg { flex-shrink: 0; }
+.dark .payment-course-icon, .dark .payment-file-icon { color: #a4a7ff; background: #282c52; }
+.dark .payment-summary-price, .dark .payment-upload-note { border-color: #344054; }
+.dark .payment-amount input[readonly], .dark .payment-file { background: #1d2939; }
+.dark .payment-upload-note, .dark .payment-file-remove { color: #98a2b3; }
+.dark .payment-file-remove:hover { background: #344054; }
+@media (max-width: 1023px) { .payment-upload { flex-direction: column; align-items: stretch; gap: 12px; } .payment-summary-price { min-width: 200px; padding-left: 24px; } }
+@media (max-width: 639px) { .payment-summary-price { border-left: 0; border-top: 1px solid #e4e7ec; padding: 12px 0 0; } .payment-course-icon { width: 52px; height: 52px; } .payment-upload { padding: 12px; } .payment-upload-picker { gap: 12px; } }

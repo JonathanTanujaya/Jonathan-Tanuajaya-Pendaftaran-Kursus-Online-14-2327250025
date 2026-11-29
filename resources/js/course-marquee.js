@@ -1,4 +1,4 @@
-// Auto-scroll marquee only — no drag, no pause button.
+// Horizontal drag shares the area with normal vertical page scrolling.
 export function initCourseMarquee(root) {
     const carousel = root.querySelector('[data-course-carousel]');
     if (!carousel) return () => {};
@@ -10,6 +10,7 @@ export function initCourseMarquee(root) {
     const options = { signal: events.signal };
     let cycle = 0, base = 0, frame = 0, previous = 0;
     let visible = true, destroyed = false;
+    let pointer = null, suppressClick = false;
     let width = 0, position = 0;
     const clones = [];
     const modulo = (value, length) => ((value % length) + length) % length;
@@ -47,17 +48,71 @@ export function initCourseMarquee(root) {
     function tick(now) {
         const elapsed = previous ? Math.min((now - previous) / 1000, 0.05) : 0;
         previous = now;
-        if (!reduced.matches && visible && !document.hidden && cycle) {
+        if (!reduced.matches && visible && !document.hidden && cycle && !pointer) {
             position = base + modulo(position - base + 40 * elapsed, cycle);
             stage.scrollLeft = position;
+        } else {
+            position = stage.scrollLeft;
         }
         frame = requestAnimationFrame(tick);
     }
 
-    // Prevent any native scroll/drag on the stage
-    stage.addEventListener('wheel', (e) => e.preventDefault(), { signal: events.signal, passive: false });
-    stage.addEventListener('touchstart', (e) => e.preventDefault(), { signal: events.signal, passive: false });
-    stage.addEventListener('dragstart', (e) => e.preventDefault(), options);
+    // Do not cancel wheel or touchstart: vertical scrolling belongs to the page.
+    stage.addEventListener('pointerdown', (event) => {
+        if (!event.isPrimary || event.button !== 0 || (reduced.matches && event.pointerType === 'touch')) return;
+        suppressClick = false;
+        pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, lastX: event.clientX, dragging: false };
+    }, options);
+    stage.addEventListener('pointermove', (event) => {
+        if (!pointer || pointer.id !== event.pointerId) return;
+        if (event.pointerType === 'mouse' && (event.buttons & 1) === 0) {
+            endDrag(event);
+            return;
+        }
+        const dx = event.clientX - pointer.x;
+        const dy = event.clientY - pointer.y;
+        if (!pointer.dragging) {
+            if (Math.abs(dx) < 6 || Math.abs(dx) <= Math.abs(dy)) return;
+            pointer.dragging = true;
+            stage.setPointerCapture(event.pointerId);
+            stage.classList.add('is-dragging');
+        }
+        event.preventDefault();
+        stage.scrollLeft -= event.clientX - pointer.lastX;
+        pointer.lastX = event.clientX;
+        normalize();
+        position = stage.scrollLeft;
+    }, options);
+    function endDrag(event) {
+        if (!pointer || event.pointerId !== pointer.id) return;
+        const id = pointer.id;
+        suppressClick = pointer.dragging;
+        pointer = null;
+        if (stage.hasPointerCapture(id)) stage.releasePointerCapture(id);
+        stage.classList.remove('is-dragging');
+        position = stage.scrollLeft;
+        previous = 0;
+    }
+    window.addEventListener('pointerup', endDrag, options);
+    window.addEventListener('blur', () => {
+        if (pointer) endDrag({ pointerId: pointer.id });
+    }, options);
+    window.addEventListener('pointercancel', endDrag, options);
+    stage.addEventListener('lostpointercapture', endDrag, options);
+    stage.addEventListener('dragstart', (event) => event.preventDefault(), options);
+    stage.addEventListener('click', (event) => {
+        if (!suppressClick || event.detail === 0) return;
+        event.preventDefault();
+        event.stopPropagation();
+        suppressClick = false;
+    }, { ...options, capture: true });
+    stage.addEventListener('keydown', (event) => {
+        if (event.target !== stage || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        stage.scrollLeft += event.key === 'ArrowRight' ? 160 : -160;
+        normalize();
+        position = stage.scrollLeft;
+    }, options);
 
     reduced.addEventListener('change', rebuild, options);
     const resize = new ResizeObserver(() => {
@@ -77,7 +132,7 @@ export function initCourseMarquee(root) {
         resize.disconnect();
         intersection.disconnect();
         clones.forEach((clone) => clone.remove());
-        stage.classList.remove('is-static');
+        stage.classList.remove('is-static', 'is-dragging');
         stage.scrollLeft = 0;
     };
 }

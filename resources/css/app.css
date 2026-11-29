@@ -2,6 +2,9 @@
 @import 'tailwindcss';
 @import './landing.css';
 @import './login.css';
+@import './payment.css';
+@import './course-card.css';
+@import './student-dashboard.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -116,6 +119,12 @@
         outline-offset: 2px;
     }
 
+    html,
+    body {
+        overflow-x: clip;
+        max-width: 100%;
+    }
+
     body {
         @apply relative z-1 bg-gray-50 font-outfit font-normal text-gray-800 dark:bg-gray-950 dark:text-white/90;
     }
@@ -163,7 +172,7 @@
 /* --- Page Transition (View Transitions API) --- */
 
 @view-transition {
-    navigation: auto;
+    navigation: none;
 }
 
 @keyframes page-enter {

@@ -6,10 +6,10 @@
 @section('content')
     @php
         $course = $enrollment->course;
-        $exactPrice = rtrim(rtrim((string) $course->price, '0'), '.');
+        $exactPrice = (string) $course->price;
     @endphp
 
-    <div class="mx-auto max-w-4xl space-y-6">
+    <div class="payment-page mx-auto max-w-6xl space-y-4">
         <a href="{{ route('student.enrollments.index') }}" class="inline-flex min-h-10 items-center gap-2 text-sm text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200">
             <svg width="16" height="16" class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
@@ -17,14 +17,16 @@
             Kembali ke Pendaftaran Saya
         </a>
 
-        <div class="rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
-            <div class="flex flex-col justify-between gap-4 border-b border-gray-100 pb-5 sm:flex-row sm:items-center dark:border-gray-800">
-                <div>
-                    <p class="text-xs font-medium text-gray-600 dark:text-gray-400">Kelas Terdaftar</p>
+        <div class="rounded-xl border border-gray-200 bg-white p-4 sm:px-6 dark:border-gray-800 dark:bg-gray-900">
+            <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+                <div class="flex items-center gap-5">
+                    <span class="payment-course-icon" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="3" width="16" height="13" rx="2"/><path d="M2 18h20v2H2z"/></svg></span>
+                    <div>
                     <h1 class="mt-1 text-xl font-semibold text-gray-900 dark:text-white">{{ $course->name }}</h1>
                     <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">{{ $course->schedule }}</p>
                 </div>
-                <div class="sm:text-right">
+                </div>
+                <div class="payment-summary-price">
                     <p class="text-xs text-gray-600 dark:text-gray-400">Nominal Wajib Dibayar</p>
                     <p class="text-2xl font-semibold text-brand-600 tabular-nums dark:text-brand-400">
                         Rp {{ number_format((float) $course->price, 0, ',', '.') }}
@@ -32,11 +34,14 @@
                 </div>
             </div>
 
+        </div>
+
+        <div class="rounded-xl border border-gray-200 bg-white p-4 sm:px-6 dark:border-gray-800 dark:bg-gray-900">
             @if (! $hasActivePayment)
-                <form method="POST" action="{{ route('student.payments.store', $enrollment) }}" enctype="multipart/form-data" class="mt-6 space-y-4" x-data="{ submitting: false }" @submit="submitting = true">
+                <form method="POST" action="{{ route('student.payments.store', $enrollment) }}" enctype="multipart/form-data" class="space-y-4" x-data="{ submitting: false, fileName: '', fileSize: '' }" @submit="submitting = true">
                     @csrf
 
-                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div class="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
                         <div>
                             <label for="bank_name" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">
                                 Bank / Metode Transfer <span class="text-error-500">*</span>
@@ -48,9 +53,13 @@
                                 value="{{ old('bank_name') }}"
                                 required
                                 maxlength="100"
-                                placeholder="Contoh: BCA / Mandiri / BRI"
+                                placeholder="Pilih bank / metode transfer"
+                                list="payment-bank-options"
                                 class="h-11 w-full rounded-lg border border-gray-300 bg-white px-4 text-sm text-gray-800 placeholder:text-gray-500 focus:border-brand-400 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-400"
                             >
+                            <datalist id="payment-bank-options">
+                                <option value="BCA"></option><option value="Mandiri"></option><option value="BRI"></option><option value="BNI"></option><option value="BSI"></option><option value="CIMB Niaga"></option><option value="Permata"></option><option value="Bank Jago"></option><option value="SeaBank"></option><option value="DANA"></option><option value="OVO"></option><option value="GoPay"></option>
+                            </datalist>
                             @error('bank_name')
                                 <p class="mt-1 text-xs text-error-700 dark:text-error-400">{{ $message }}</p>
                             @enderror
@@ -77,17 +86,13 @@
 
                         <div>
                             <label for="amount" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                                Nominal Transfer (Rp) <span class="text-error-500">*</span>
+                                Nominal Transfer <span class="text-error-500">*</span>
                             </label>
-                            <input
-                                type="number"
-                                step="0.01"
-                                id="amount"
-                                name="amount"
-                                value="{{ old('amount', $exactPrice) }}"
-                                required
-                                class="h-11 w-full rounded-lg border border-gray-300 bg-white px-4 text-sm text-gray-800 tabular-nums focus:border-brand-400 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-white"
-                            >
+                            <div class="payment-amount">
+                                <input type="text" id="amount" value="Rp {{ number_format((float) $course->price, 0, ',', '.') }}" readonly aria-readonly="true" class="h-11 w-full rounded-lg border border-gray-300 px-4 text-base font-semibold text-gray-900 dark:border-gray-700 dark:text-white">
+                                <input type="hidden" name="amount" value="{{ $exactPrice }}">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                            </div>
                             @error('amount')
                                 <p class="mt-1 text-xs text-error-700 dark:text-error-400">{{ $message }}</p>
                             @enderror
@@ -101,7 +106,7 @@
                                 type="date"
                                 id="paid_at"
                                 name="paid_at"
-                                value="{{ old('paid_at', now()->toDateString()) }}"
+                                value="{{ old('paid_at') }}"
                                 max="{{ now()->toDateString() }}"
                                 required
                                 class="h-11 w-full rounded-lg border border-gray-300 bg-white px-4 text-sm text-gray-800 focus:border-brand-400 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-white"
@@ -113,25 +118,28 @@
                     </div>
 
                     <div>
-                        <label for="proof" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                            Bukti Transfer (JPG, JPEG, PNG, PDF, maks. 2 MB) <span class="text-error-500">*</span>
-                        </label>
-                        <input
-                            type="file"
-                            id="proof"
-                            name="proof"
-                            accept=".jpg,.jpeg,.png,.pdf"
-                            required
-                            class="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 file:mr-4 file:rounded-lg file:border-0 file:bg-brand-50 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-brand-700 hover:file:bg-brand-100 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300"
-                        >
+                        <label for="proof" class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">Bukti Transfer <span class="text-error-500">*</span></label>
+                        <div class="payment-upload">
+                            <div class="payment-upload-picker">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 18H6a4 4 0 0 1-.7-7.94A7 7 0 0 1 19 9a4.5 4.5 0 0 1-.5 9H17M12 12v9m-4-5 4-4 4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <div><span class="font-medium text-gray-900 dark:text-white">Unggah bukti transfer</span><p id="proof-help" class="mt-1 text-sm text-gray-600 dark:text-gray-400">Format: JPG, JPEG, PNG, PDF, maks. 2 MB</p></div>
+                                <input type="file" id="proof" name="proof" x-ref="proof" accept=".jpg,.jpeg,.png,.pdf" required aria-describedby="proof-help" @change="const file = $event.target.files[0]; fileName = file ? file.name : ''; fileSize = file ? (file.size / 1024).toLocaleString('id-ID', { maximumFractionDigits: 0 }) + ' KB' : ''">
+                            </div>
+                            <div class="payment-file" x-show="fileName" x-cloak aria-live="polite">
+                                <span class="payment-file-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m4 18 5-5 3 3 4-6 5 7"/></svg></span>
+                                <div class="min-w-0 flex-1"><p class="truncate text-sm font-medium text-gray-900 dark:text-white" x-text="fileName" :title="fileName"></p><p class="mt-1 text-sm text-gray-600 dark:text-gray-400" x-text="fileSize"></p></div>
+                                <button type="button" class="payment-file-remove" aria-label="Hapus bukti transfer yang dipilih" @click="$refs.proof.value = ''; fileName = ''; fileSize = ''; $refs.proof.focus()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+                            </div>
+                        </div>
                         @error('proof')
                             <p class="mt-1 text-xs text-error-700 dark:text-error-400">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <button type="submit" :disabled="submitting" class="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-600 px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-700 disabled:opacity-60">
-                        <span x-text="submitting ? 'Mengirim...' : 'Kirim Konfirmasi Pembayaran'">Kirim Konfirmasi Pembayaran</span>
+                        <span x-text="submitting ? 'Mengirim...' : 'Kirim Konfirmasi'">Kirim Konfirmasi</span>
                     </button>
+                    <p class="payment-upload-note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg><span>Bukti transfer yang diunggah harus berformat JPG, JPEG, PNG, PDF dengan ukuran maksimal 2 MB.</span></p>
                 </form>
             @else
                 <div class="mt-6 rounded-lg border border-brand-100 bg-brand-50 p-4 text-sm text-brand-700 dark:border-brand-500/20 dark:bg-brand-500/10 dark:text-brand-300">
@@ -140,45 +148,5 @@
             @endif
         </div>
 
-        {{-- Riwayat Pembayaran --}}
-        <div class="rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
-            <h2 class="mb-4 text-base font-semibold text-gray-900 dark:text-white">Riwayat Pembayaran</h2>
-
-            @if ($enrollment->payments->isEmpty())
-                <p class="text-sm text-gray-600 dark:text-gray-400">Belum ada pengajuan pembayaran.</p>
-            @else
-                <div class="divide-y divide-gray-100 dark:divide-gray-800">
-                    @foreach ($enrollment->payments as $payment)
-                        <div class="flex flex-col justify-between gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center">
-                            <div class="space-y-1 text-sm">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="font-semibold text-gray-900 tabular-nums dark:text-white">
-                                        Rp {{ number_format((float) $payment->amount, 0, ',', '.') }}
-                                    </span>
-                                    <x-status-badge :status="$payment->status" />
-                                </div>
-                                <p class="text-xs text-gray-600 dark:text-gray-400">
-                                    {{ $payment->bank_name }}, a.n. {{ $payment->account_holder }} &bull; Transfer {{ $payment->paid_at->translatedFormat('d M Y') }}
-                                </p>
-                                @if ($payment->status === \App\Enums\VerificationStatus::REJECTED && $payment->rejection_reason)
-                                    <p class="text-xs text-error-700 dark:text-error-400">
-                                        Alasan penolakan: {{ $payment->rejection_reason }}
-                                    </p>
-                                @endif
-                            </div>
-
-                            <a
-                                href="{{ route('student.payments.proof', $payment) }}"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg border border-gray-200 px-3.5 py-2 text-xs font-medium text-gray-700 transition-colors hover:bg-gray-50 sm:min-h-10 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
-                            >
-                                Lihat Bukti Transfer
-                            </a>
-                        </div>
-                    @endforeach
-                </div>
-            @endif
-        </div>
     </div>
 @endsection

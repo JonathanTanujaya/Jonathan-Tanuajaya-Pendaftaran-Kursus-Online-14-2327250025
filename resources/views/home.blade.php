@@ -12,13 +12,8 @@
     <div class="kelasin-landing" x-data="{ mobileNavOpen: false }" @keydown.escape.window="mobileNavOpen = false">
         <header class="sticky top-0 z-30 border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
             <div class="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-4 sm:px-6 lg:px-8">
-                <a href="{{ route('home') }}" class="flex items-center gap-2.5 rounded-lg">
-                    <span class="flex size-8 items-center justify-center rounded-lg bg-brand-600 text-white">
-                        <svg width="18" height="18" class="size-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6.75A2.75 2.75 0 0 1 6.75 4h10.5A2.75 2.75 0 0 1 20 6.75v10.5A2.75 2.75 0 0 1 17.25 20H6.75A2.75 2.75 0 0 1 4 17.25V6.75Zm4.5 2.75h7m-7 3.5h7m-7 3.5h4.5" />
-                        </svg>
-                    </span>
-                    <span class="text-lg font-semibold tracking-tight text-gray-900 dark:text-white">Kelasin</span>
+                <a href="{{ route('home') }}" class="flex items-center rounded-lg" aria-label="Kelasin, halaman beranda">
+                    <img src="{{ asset('images/logo.png') }}" alt="Kelasin" class="h-8 w-auto dark:rounded-lg dark:bg-white/95 dark:px-2 dark:py-1">
                 </a>
 
                 <nav aria-label="Navigasi beranda" class="hidden items-center gap-6 text-sm font-medium text-gray-600 md:flex dark:text-gray-300">
@@ -110,8 +105,12 @@
                 </div>
                 <p class="landing-hero-note">Dari rasa ingin tahu, jadi kemampuan baru.</p>
             </div>
-            {{-- Isi src pada komponen ini ketika foto hero sudah tersedia. --}}
-            <x-landing-media class="landing-hero-image" />
+            <x-landing-media
+                class="landing-hero-image"
+                
+                alt="Peserta sedang mengikuti kursus online melalui laptop di Kelasin"
+                loading="eager"
+            />
         </section>
 
         <section class="landing-container landing-highlights" aria-label="Informasi kelas dan pendaftaran">
@@ -138,7 +137,7 @@
                 <p>Kenali materinya, sesuaikan jadwalnya, dan mulai langkah belajarmu.</p>
             </div>
             <div class="landing-carousel" role="region" aria-label="Pilihan kelas" data-course-carousel>
-            <div class="landing-carousel-stage" tabindex="0" aria-label="Daftar kelas, geser horizontal untuk menjelajahi" data-lenis-prevent>
+            <div class="landing-carousel-stage" tabindex="0" aria-label="Daftar kelas, geser horizontal untuk menjelajahi">
             <div class="landing-marquee-track">
             <div class="landing-courses" id="landing-course-list">
                 @forelse ($courses as $course)
@@ -174,13 +173,15 @@
 
         <section class="landing-container landing-process landing-section">
             <div class="landing-process-intro">
-                <h2>Langkah kecil.<br>Kesempatan baru.</h2>
+                <span class="process-label">Cara Pendaftaran</span>
+                <h2>Langkah kecil.<br><span class="process-heading-accent">Kesempatan baru.</span></h2>
                 <p>Ikuti tiga tahap berikut untuk memulai. Status setiap pengajuan dapat kamu lihat di dashboard.</p>
+                <img class="process-image" src="{{ asset('images/landing/1.png') }}" alt="Peserta belajar menggunakan laptop" loading="lazy" decoding="async">
             </div>
             <ol class="landing-steps">
-                <li><span aria-hidden="true">01</span><div><h3>Registrasi dan Verifikasi Akun</h3><p>Buat akun peserta dan tunggu verifikasi admin sebelum mendaftar kelas.</p></div></li>
-                <li><span aria-hidden="true">02</span><div><h3>Pilih dan Daftar Kelas</h3><p>Temukan kelas yang kamu minati. Kursi ditetapkan setelah pendaftaran disetujui.</p></div></li>
-                <li><span aria-hidden="true">03</span><div><h3>Pembayaran dan Konfirmasi</h3><p>Lakukan pembayaran sesuai harga kelas, lalu unggah bukti transfer untuk diverifikasi.</p></div></li>
+                <li><span class="process-number" aria-hidden="true">01</span><span class="process-icon" aria-hidden="true"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2H4Z"/></svg></span><div class="process-step-copy"><h3>Registrasi dan Verifikasi Akun</h3><p>Buat akun peserta dan tunggu verifikasi admin sebelum mendaftar kelas.</p></div></li>
+                <li><span class="process-number" aria-hidden="true">02</span><span class="process-icon" aria-hidden="true"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8l10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg></span><div class="process-step-copy"><h3>Pilih dan Daftar Kelas</h3><p>Temukan kelas yang kamu minati. Kursi ditetapkan setelah pendaftaran disetujui.</p></div></li>
+                <li><span class="process-number" aria-hidden="true">03</span><span class="process-icon" aria-hidden="true"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 15h3m2 0h2"/></svg></span><div class="process-step-copy"><h3>Pembayaran dan Konfirmasi</h3><p>Lakukan pembayaran sesuai harga kelas, lalu unggah bukti transfer untuk diverifikasi.</p></div></li>
             </ol>
         </section>
 
@@ -233,7 +234,7 @@
 
         <footer class="landing-container landing-footer">
             <div class="landing-footer-top">
-                <div><a href="{{ route('home') }}" class="landing-logo">Kelasin</a><p>Tempat menemukan kelas<br>dan memulai kemampuan baru.</p></div>
+                <div><a href="{{ route('home') }}" class="landing-logo inline-block" aria-label="Kelasin, halaman beranda"><img src="{{ asset('images/logo.png') }}" alt="Kelasin" class="h-8 w-auto dark:rounded-lg dark:bg-white/95 dark:px-2 dark:py-1"></a><p>Tempat menemukan kelas<br>dan memulai kemampuan baru.</p></div>
                 <nav aria-label="Navigasi footer"><a href="#beranda">Beranda</a><a href="#kelas">Daftar Kelas</a>@if ($promoCourse)<a href="#video-promosi">Video Promosi</a>@endif<a href="#pengumuman">Pengumuman</a></nav>
             </div>
             <p class="landing-copyright">&copy; {{ date('Y') }} Kelasin. Aplikasi Pendaftaran Kursus Online.</p>

@@ -22,7 +22,7 @@
 <aside
     id="sidebar"
     aria-label="Navigasi utama"
-    class="fixed top-0 left-0 z-50 flex h-screen flex-col border-r border-gray-200 bg-white px-4 transition-[width,transform] duration-200 ease-out dark:border-gray-800 dark:bg-gray-900"
+    class="fixed top-0 left-0 z-50 flex h-screen flex-col border-r border-gray-200 bg-white px-4 dark:border-gray-800 dark:bg-gray-900"
     :class="[
         ($store.sidebar.isExpanded || $store.sidebar.isHovered || $store.sidebar.isMobileOpen) ? 'w-[280px]' : 'w-[80px]',
         $store.sidebar.isMobileOpen ? 'translate-x-0' : '-translate-x-full xl:translate-x-0'
@@ -34,18 +34,19 @@
         class="flex h-16 items-center"
         :class="($store.sidebar.isExpanded || $store.sidebar.isHovered || $store.sidebar.isMobileOpen) ? 'justify-between px-2' : 'justify-center'"
     >
-        <a href="{{ route('home') }}" aria-label="Beranda Kelasin" class="flex items-center gap-2.5 rounded-lg">
-            <span class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-600 text-white">
-                <svg width="18" height="18" class="size-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6.75A2.75 2.75 0 0 1 6.75 4h10.5A2.75 2.75 0 0 1 20 6.75v10.5A2.75 2.75 0 0 1 17.25 20H6.75A2.75 2.75 0 0 1 4 17.25V6.75Zm4.5 2.75h7m-7 3.5h7m-7 3.5h4.5" />
-                </svg>
-            </span>
-            <span
-                x-show="$store.sidebar.isExpanded || $store.sidebar.isHovered || $store.sidebar.isMobileOpen"
-                class="text-lg font-semibold tracking-tight text-gray-900 dark:text-white"
+        <a href="{{ route($isAdmin ? 'admin.dashboard' : 'student.dashboard') }}" aria-label="Beranda Dashboard Kelasin" class="flex items-center rounded-lg">
+            <img
+                x-show="!($store.sidebar.isExpanded || $store.sidebar.isHovered || $store.sidebar.isMobileOpen)"
+                src="{{ asset('images/logo-icon.png') }}"
+                alt="Kelasin"
+                class="size-8 shrink-0 rounded-lg object-contain"
             >
-                Kelasin
-            </span>
+            <img
+                x-show="$store.sidebar.isExpanded || $store.sidebar.isHovered || $store.sidebar.isMobileOpen"
+                src="{{ asset('images/logo.png') }}"
+                alt="Kelasin"
+                class="h-8 w-auto dark:rounded-lg dark:bg-white/95 dark:px-2 dark:py-1"
+            >
         </a>
 
         <button
