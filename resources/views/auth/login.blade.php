@@ -3,16 +3,15 @@
 @section('title', 'Masuk | ' . config('app.name', 'Kelasin'))
 
 @section('content')
-    <div class="login-page">
+    <div class="login-page login-redesign">
         <div class="login-shell">
             <section class="login-form-panel" aria-labelledby="login-heading">
-                <a href="{{ route('home') }}" class="login-back">Kembali ke Beranda</a>
                 <div class="login-form-content">
                     <a href="{{ route('home') }}" class="login-brand" aria-label="Kelasin, halaman beranda">
                         <img src="{{ asset('images/logo.png') }}" alt="Kelasin" class="h-9 w-auto dark:rounded-lg dark:bg-white/95 dark:px-2.5 dark:py-1">
                     </a>
-                    <h1 id="login-heading">Selamat datang kembali.</h1>
-                    <p class="login-intro">Masuk dan lanjutkan langkah belajarmu.</p>
+                    <h1 id="login-heading">Selamat Datang Kembali</h1>
+                    <p class="login-intro">Masuk ke akunmu dan lanjutkan perjalanan belajarmu.</p>
 
                     <form method="POST" action="{{ route('login.store') }}" x-data="{ submitting: false, showPassword: false }" @submit="submitting = true">
                         @csrf
@@ -30,24 +29,19 @@
                             @error('password')<p id="login-password-error" class="login-error">{{ $message }}</p>@enderror
                         </div>
                         <label class="login-remember" for="remember"><input id="remember" name="remember" type="checkbox" value="1" @checked(old('remember'))><span>Ingat saya</span></label>
-                        <button type="submit" class="login-submit" :disabled="submitting"><span x-text="submitting ? 'Memproses...' : 'Masuk'">Masuk</span></button>
+                        <button type="submit" class="login-submit" :disabled="submitting"><span x-text="submitting ? 'Memproses...' : 'Masuk'">Masuk</span><span aria-hidden="true">&rarr;</span></button>
                     </form>
                     <p class="login-register">Belum punya akun? <a href="{{ route('register') }}">Daftar Sekarang</a></p>
                 </div>
-                <p class="login-footer">&copy; {{ date('Y') }} Kelasin</p>
             </section>
 
             <aside class="login-visual" aria-label="Belajar bersama Kelasin">
-                {{-- Area foto kosong sesuai permintaan. Tambahkan img berkelas login-photo saat foto siap. --}}
-                <div class="login-mosaic" aria-hidden="true">
-                    <span class="mosaic-arch"></span><span class="mosaic-disc"></span><span></span><span class="mosaic-rings"></span>
-                    <span class="mosaic-quarter"></span><span></span><span class="mosaic-arch"></span><span></span>
-                    <span></span><span class="mosaic-rings"></span><span></span><span class="mosaic-disc"></span>
-                    <span class="mosaic-disc"></span><span></span><span class="mosaic-quarter"></span><span></span>
-                    <span class="mosaic-quarter"></span><span class="mosaic-arch"></span><span></span><span class="mosaic-rings"></span>
+                <img src="{{ asset('images/auth/6.jpg') }}" class="login-photo" alt="" decoding="async">
+                <div class="login-visual-copy">
+                    <span>Belajar di Kelasin</span>
+                    <h2>Tingkatkan Kemampuanmu Bersama Kelasin</h2>
+                    <p>Temukan kelas pilihan, pelajari materi yang relevan, dan capai tujuan belajarmu.</p>
                 </div>
-                <div class="login-visual-copy"><span>Ruang untuk bertumbuh.</span><h2>Kemampuan baru,<br>dimulai dari kamu.</h2><p>Temukan kelas yang sesuai minatmu.<br>Mulai langkah berikutnya bersama Kelasin.</p></div>
-                <span class="login-visual-caption">Belajar bersama Kelasin</span>
             </aside>
         </div>
     </div>

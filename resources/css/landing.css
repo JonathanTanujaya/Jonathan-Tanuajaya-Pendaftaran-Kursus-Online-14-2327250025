@@ -177,3 +177,135 @@
 .kelasin-landing .landing-steps li > .process-icon { width: 48px; height: 48px; }
 .kelasin-landing .landing-steps li:not(:last-child)::after { left: 48px; }
 }
+
+/* Home hero: compact two-column composition with the supplied learning image. */
+.kelasin-landing .landing-hero { position: relative; isolation: isolate; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 40px; padding-block: 48px 40px; }
+.kelasin-landing .landing-hero::before, .kelasin-landing .landing-hero::after { content: ''; position: absolute; z-index: -1; pointer-events: none; background: linear-gradient(135deg, #efedff, #dcd9ff); opacity: .65; }
+.kelasin-landing .landing-hero::before { width: 240px; height: 180px; top: -120px; left: -210px; border-radius: 0 0 100% 0; }
+.kelasin-landing .landing-hero::after { width: 360px; height: 120px; bottom: 0; left: -270px; border-radius: 0 100% 0 0; }
+.kelasin-landing .landing-hero h1 { max-width: none; font-size: clamp(2rem, 4.2vw, 3.75rem); font-weight: 700; line-height: 1.13; letter-spacing: -.045em; }
+.kelasin-landing .landing-hero-copy > p { max-width: 470px; margin-top: 24px; font-size: 1.125rem; line-height: 1.55; }
+.kelasin-landing .landing-hero .landing-actions { gap: 14px; margin-top: 32px; }
+.kelasin-landing .landing-hero .landing-button, .kelasin-landing .landing-hero .landing-text-link { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 50px; padding: 12px 26px; border-radius: 999px; font-size: 1rem; font-weight: 600; text-decoration: none; }
+.kelasin-landing .landing-hero .landing-button { background: #2933ef; color: #fff; }
+.kelasin-landing .landing-hero .landing-button:hover { background: #2027ce; }
+.kelasin-landing .landing-hero .landing-button span { font-size: 1.5rem; line-height: 1; }
+.kelasin-landing .landing-hero .landing-text-link { background: #efedff; color: #191b70; }
+.kelasin-landing .landing-hero .landing-text-link:hover { background: #e2deff; }
+.kelasin-landing .landing-hero-copy > .landing-hero-note { margin-top: 32px; font-size: 1rem; }
+.kelasin-landing .landing-hero-image { aspect-ratio: 1.02 / 1; border-radius: 28px; }
+.kelasin-landing .landing-hero-image img { display: block; object-position: center; }
+.dark .kelasin-landing .landing-hero::before, .dark .kelasin-landing .landing-hero::after { opacity: .08; }
+.dark .kelasin-landing .landing-hero .landing-text-link { background: #2e2946; color: #e3dfff; }
+@media (min-width: 640px) and (max-width: 1023px) {
+    .kelasin-landing .landing-hero { gap: 24px; padding-block: 36px; }
+    .kelasin-landing .landing-hero h1 { font-size: clamp(1.75rem, 4.2vw, 2.75rem); }
+    .kelasin-landing .landing-hero-copy > p { font-size: 1rem; margin-top: 18px; }
+    .kelasin-landing .landing-hero .landing-actions { gap: 10px; margin-top: 24px; }
+    .kelasin-landing .landing-hero .landing-button, .kelasin-landing .landing-hero .landing-text-link { padding-inline: 18px; font-size: .875rem; }
+}
+@media (max-width: 639px) {
+    .kelasin-landing .landing-hero { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 32px 24px; }
+    .kelasin-landing .landing-hero h1 { font-size: clamp(2rem, 9vw, 3.5rem); }
+    .kelasin-landing .landing-hero-copy > p { font-size: 1rem; margin-top: 20px; }
+    .kelasin-landing .landing-hero .landing-actions { gap: 10px; margin-top: 24px; }
+    .kelasin-landing .landing-hero .landing-button, .kelasin-landing .landing-hero .landing-text-link { padding: 12px 20px; font-size: .9375rem; }
+    .kelasin-landing .landing-hero-copy > .landing-hero-note { margin-top: 24px; font-size: .9375rem; }
+    .kelasin-landing .landing-hero-image { aspect-ratio: 1.02 / 1; border-radius: 22px; }
+}
+
+/* Illustrated overview and compact course cards below the hero. */
+.kelasin-landing .landing-highlights { gap: 18px; padding-block: 24px 12px; }
+.kelasin-landing .landing-highlight { position: relative; isolation: isolate; overflow: hidden; padding: 24px 28px; border-radius: 18px; }
+.kelasin-landing .landing-highlight strong { position: relative; font-size: 2.75rem; font-weight: 600; line-height: 1.15; }
+.kelasin-landing .landing-highlight h2 { position: relative; max-width: 75%; margin-top: 14px; font-size: 1.0625rem; font-weight: 600; }
+.kelasin-landing .landing-highlight p { position: relative; max-width: 72%; margin-top: 6px; font-size: .875rem; line-height: 1.5; }
+.kelasin-landing .landing-highlight-art { position: absolute; z-index: -1; width: 35%; height: 145px; right: 6px; top: 50%; transform: translateY(-50%); object-fit: contain; pointer-events: none; }
+.kelasin-landing .landing-highlight.landing-lilac { background: #f0ecff; }
+.kelasin-landing .landing-highlight.landing-peach { background: #fff2e6; }
+.kelasin-landing .landing-highlight.landing-blue { background: #eaf8ff; }
+.dark .kelasin-landing .landing-highlight.landing-lilac { background: var(--landing-lilac); }
+.dark .kelasin-landing .landing-highlight.landing-peach { background: var(--landing-peach); }
+.dark .kelasin-landing .landing-highlight.landing-blue { background: var(--landing-blue); }
+.kelasin-landing .landing-class-section { padding-block: 28px 48px; }
+.kelasin-landing .landing-class-section .landing-section-heading { max-width: 800px; margin-bottom: 28px; }
+.kelasin-landing .landing-class-section .landing-section-heading h2 { font-weight: 650; font-size: clamp(1.875rem, 3.3vw, 2.75rem); }
+.kelasin-landing .landing-class-section .landing-section-heading p { margin-top: 10px; }
+.kelasin-landing .landing-carousel .landing-course { padding: 10px; border-radius: 20px; }
+.kelasin-landing .landing-carousel .landing-course-image { aspect-ratio: 1.85 / 1; border-radius: 14px; background: #ececf3; }
+.dark .kelasin-landing .landing-carousel .landing-course-image { background: #252b3c; }
+.kelasin-landing .landing-carousel .landing-course-body { padding: 12px 10px 8px; }
+.kelasin-landing .landing-carousel .landing-course h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.25; letter-spacing: -.025em; }
+.kelasin-landing .landing-carousel .landing-course-description { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 6px; font-size: .875rem; line-height: 1.45; }
+.kelasin-landing .landing-carousel .landing-course-details { margin-block: 14px 12px; font-size: .8125rem; }
+.kelasin-landing .landing-carousel .landing-course-details > div { gap: 8px; margin-top: 4px; grid-template-columns: 46px minmax(0, 1fr); }
+.kelasin-landing .landing-carousel .landing-course-bottom { padding-top: 12px; gap: 8px; }
+.kelasin-landing .landing-carousel .landing-price { font-size: 1.125rem; font-weight: 600; }
+.kelasin-landing .landing-carousel .landing-course-bottom .landing-text-link { min-height: 36px; padding: 7px 10px; border-radius: 9px; background: #eeebff; color: #2626bb; text-decoration: none; font-size: .75rem; font-weight: 500; }
+.kelasin-landing .landing-carousel .landing-course-bottom .landing-text-link:hover { background: #e0dbff; }
+.dark .kelasin-landing .landing-carousel .landing-course-bottom .landing-text-link { background: #302b50; color: #dedbff; }
+@media (min-width: 640px) and (max-width: 1023px) {
+    .kelasin-landing .landing-highlight { padding: 20px 16px; }
+    .kelasin-landing .landing-highlight strong { font-size: 2.25rem; }
+    .kelasin-landing .landing-highlight h2 { max-width: 100%; font-size: 1rem; }
+    .kelasin-landing .landing-highlight p { max-width: 100%; }
+    .kelasin-landing .landing-highlight-art { width: 65px; height: 65px; top: 12px; right: 8px; transform: none; }
+}
+@media (max-width: 639px) {
+    .kelasin-landing .landing-highlights { gap: 12px; padding-block: 16px 8px; }
+    .kelasin-landing .landing-highlight { padding: 20px 24px; }
+    .kelasin-landing .landing-highlight h2 { margin-top: 10px; }
+    .kelasin-landing .landing-highlight-art { width: 30%; height: 120px; right: 12px; }
+    .kelasin-landing .landing-class-section { padding-block: 28px 32px; }
+    .kelasin-landing .landing-class-section .landing-section-heading { text-align: center; margin-bottom: 24px; }
+}
+
+/* Material preview: video and concise call to action. */
+.kelasin-landing #video-promosi .landing-feature { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 56px; padding: 0; background: transparent; border-radius: 0; }
+.kelasin-landing #video-promosi .landing-video { border-radius: 20px; }
+.kelasin-landing .landing-preview-label { display: inline-flex; padding: 6px 16px; border-radius: 999px; background: #eaf0ff; color: #1640df; font-size: .9375rem; font-weight: 600; }
+.kelasin-landing #video-promosi .landing-feature-copy h2 { margin-top: 18px; font-size: clamp(2rem, 3.3vw, 2.75rem); font-weight: 650; line-height: 1.2; }
+.kelasin-landing #video-promosi .landing-feature-schedule { display: flex; align-items: center; gap: 12px; margin-top: 26px; font-size: 1rem; color: var(--landing-ink); font-weight: 500; }
+.kelasin-landing #video-promosi .landing-feature-schedule svg { flex-shrink: 0; color: #2547f5; }
+.kelasin-landing #video-promosi .landing-preview-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 24px; margin-top: 26px; border-radius: 14px; background: #193bea; color: #fff; font-size: 1rem; font-weight: 600; }
+.kelasin-landing #video-promosi .landing-preview-button:hover { background: #1630c7; }
+.dark .kelasin-landing .landing-preview-label { background: #252e50; color: #bbcaff; }
+@media (max-width: 1023px) {
+    .kelasin-landing #video-promosi .landing-feature { gap: 28px; }
+}
+@media (max-width: 767px) {
+    .kelasin-landing #video-promosi .landing-feature { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .kelasin-landing #video-promosi .landing-video { border-radius: 16px; }
+    .kelasin-landing #video-promosi .landing-feature-copy h2 { font-size: 2rem; }
+    .kelasin-landing #video-promosi .landing-feature-schedule { margin-top: 18px; }
+    .kelasin-landing #video-promosi .landing-preview-button { margin-top: 20px; }
+}
+
+/* Closing invitation with supplied transparent illustration. */
+.kelasin-landing .landing-final { position: relative; isolation: isolate; overflow: hidden; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0; padding: 0; border-radius: 30px; background: #eeecff; }
+.kelasin-landing .landing-final::before { content: ''; position: absolute; z-index: -1; width: 60%; height: 110%; right: -8%; bottom: -22%; border-radius: 65% 55% 0 0; background: #dcdcff; pointer-events: none; }
+.kelasin-landing .landing-final > div:first-child { position: relative; z-index: 1; padding: 52px 0 52px 48px; }
+.kelasin-landing .landing-final h2 { max-width: 600px; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700; line-height: 1.15; color: #102654; }
+.kelasin-landing .landing-final p { max-width: 520px; margin-top: 22px; font-size: 1.125rem; line-height: 1.55; color: #304569; }
+.kelasin-landing .landing-final .landing-button { min-height: 52px; margin-top: 30px; padding: 13px 32px; background: #1239ee; color: #fff; font-size: 1.125rem; font-weight: 600; }
+.kelasin-landing .landing-final .landing-button:hover { background: #102dcb; }
+.kelasin-landing .landing-final-image { align-self: stretch; display: flex; align-items: flex-end; aspect-ratio: auto; background: transparent; border-radius: 0; }
+.kelasin-landing .landing-final-image img { height: auto; max-height: 440px; object-fit: contain; object-position: center bottom; }
+.dark .kelasin-landing .landing-final { background: #252742; }
+.dark .kelasin-landing .landing-final::before { background: #343657; }
+.dark .kelasin-landing .landing-final h2 { color: #eef0ff; }
+.dark .kelasin-landing .landing-final p { color: #c5cce2; }
+@media (max-width: 1023px) {
+    .kelasin-landing .landing-final > div:first-child { padding: 36px 0 36px 32px; }
+    .kelasin-landing .landing-final p { font-size: 1rem; }
+}
+@media (max-width: 639px) {
+    .kelasin-landing .landing-final { grid-template-columns: minmax(0, 1fr); border-radius: 22px; }
+    .kelasin-landing .landing-final > div:first-child { padding: 28px 24px 12px; }
+    .kelasin-landing .landing-final h2 { font-size: 2rem; }
+    .kelasin-landing .landing-final p { margin-top: 16px; }
+    .kelasin-landing .landing-final .landing-button { margin-top: 22px; font-size: 1rem; }
+    .kelasin-landing .landing-final-image { width: 100%; max-width: 380px; justify-self: end; }
+    .kelasin-landing .landing-final-image img { max-height: 300px; }
+    .kelasin-landing .landing-final::before { width: 100%; height: 55%; right: -15%; bottom: -5%; }
+}

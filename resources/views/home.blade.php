@@ -97,16 +97,17 @@
 
         <section id="beranda" class="landing-container landing-hero">
             <div class="landing-hero-copy">
-                <h1>Mulai Belajar, Tingkatkan Kemampuanmu.</h1>
+                <h1>Mulai Belajar,<br>Tingkatkan<br>Kemampuanmu.</h1>
                 <p>Temukan kelas sesuai minatmu dan kembangkan keterampilan bersama Kelasin.</p>
                 <div class="landing-actions">
-                    <a href="#kelas" class="landing-button">Jelajahi Kelas</a>
+                    <a href="#kelas" class="landing-button">Jelajahi Kelas <span aria-hidden="true">&rarr;</span></a>
                     <a href="{{ $startUrl }}" class="landing-text-link">{{ $startLabel }}</a>
                 </div>
                 <p class="landing-hero-note">Dari rasa ingin tahu, jadi kemampuan baru.</p>
             </div>
             <x-landing-media
                 class="landing-hero-image"
+                :src="asset('images/landing/4.jpg')"
                 
                 alt="Peserta sedang mengikuti kursus online melalui laptop di Kelasin"
                 loading="eager"
@@ -115,23 +116,26 @@
 
         <section class="landing-container landing-highlights" aria-label="Informasi kelas dan pendaftaran">
             <div class="landing-highlight landing-lilac">
+                <img class="landing-highlight-art" src="{{ asset('images/landing/buku.png') }}" alt="" loading="lazy" decoding="async">
                 <strong>{{ $courses->count() }}</strong>
                 <h2>Kelas untuk dijelajahi</h2>
                 <p>Temukan materi yang sesuai dengan minatmu.</p>
             </div>
             <div class="landing-highlight landing-peach">
+                <img class="landing-highlight-art" src="{{ asset('images/landing/kursi.png') }}" alt="" loading="lazy" decoding="async">
                 <strong>{{ $courses->sum(fn ($course) => $course->remainingQuota()) }}</strong>
                 <h2>Kursi tersedia</h2>
                 <p>Kuota diperbarui saat pendaftaran disetujui.</p>
             </div>
             <div class="landing-highlight landing-blue">
+                <img class="landing-highlight-art" src="{{ asset('images/landing/tasklist.png') }}" alt="" loading="lazy" decoding="async">
                 <strong>3 tahap</strong>
                 <h2>Pendaftaran yang jelas</h2>
                 <p>Verifikasi akun, pendaftaran kelas, lalu pembayaran.</p>
             </div>
         </section>
 
-        <section id="kelas" class="landing-container landing-section">
+        <section id="kelas" class="landing-container landing-section landing-class-section">
             <div class="landing-section-heading">
                 <h2>Temukan Kelas Pilihanmu</h2>
                 <p>Kenali materinya, sesuaikan jadwalnya, dan mulai langkah belajarmu.</p>
@@ -192,11 +196,17 @@
                         <iframe src="{{ $promoCourse->video_url }}" title="Video Promosi {{ $promoCourse->name }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     </div>
                     <div class="landing-feature-copy">
+                        <span class="landing-preview-label">Preview Materi</span>
                         <h2>Kenali Materi Sebelum Mendaftar</h2>
-                        <h3>{{ $promoCourse->name }}</h3>
-                        <p>{{ Str::limit($promoCourse->description, 240) }}</p>
-                        <p class="landing-feature-schedule">{{ $promoCourse->schedule }}</p>
-                        <a href="#kelas" class="landing-text-link">Lihat Pilihan Kelas</a>
+                        <p>Tonton cuplikan materi untuk mengenal apa yang akan kamu pelajari sebelum memilih kelas.</p>
+                        <p class="landing-feature-schedule">
+                            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M8 15h2m4 0h2m-8 3h2"/></svg>
+                            <span>{{ $promoCourse->schedule }}</span>
+                        </p>
+                        <a href="#kelas" class="landing-preview-button">
+                            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m8 4 12 8-12 8V4Z"/></svg>
+                            Lihat Pilihan Kelas
+                        </a>
                     </div>
                 </div>
             </section>
@@ -210,7 +220,11 @@
             <div class="landing-news">
                 @forelse ($announcements as $announcement)
                     <article>
-                        <x-landing-media class="landing-news-image" />
+                        <x-landing-media
+                            class="landing-news-image"
+                            :src="$announcement->image_path ? Storage::url($announcement->image_path) : null"
+                            :alt="$announcement->title"
+                        />
                         <time datetime="{{ $announcement->created_at?->toDateString() }}">{{ $announcement->created_at?->translatedFormat('d M Y') }}</time>
                         <h3>{{ $announcement->title }}</h3>
                         <p>{{ Str::limit($announcement->content, 210) }}</p>
@@ -228,7 +242,7 @@
                     <p>Pilih kelas yang sesuai dengan minatmu dan mulai tingkatkan kemampuan bersama Kelasin.</p>
                     <a href="{{ $startUrl }}" class="landing-button">{{ $startLabel }}</a>
                 </div>
-                <x-landing-media class="landing-final-image" />
+                <x-landing-media class="landing-final-image" :src="asset('images/landing/5.png')" alt="Peserta belajar dengan laptop di Kelasin" />
             </div>
         </section>
 

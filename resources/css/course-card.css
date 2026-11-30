@@ -28,3 +28,5 @@
 .dark .course-card-footer a:hover { background: #1d2939; }
 .dark .course-card-availability.is-available { background: #053321; color: #75e0a7; }
 .dark .course-card-availability.is-full { background: #55160c; color: #fda29b; }
+
+.kelasin-landing .landing-carousel .kelasin-course-card .course-card-content h3 { min-height: 0; }
