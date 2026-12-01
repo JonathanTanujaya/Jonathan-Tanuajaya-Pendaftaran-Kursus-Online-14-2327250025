@@ -12,7 +12,7 @@
 <div class="flex flex-wrap gap-2" role="navigation" aria-label="Filter status">
     @foreach ($tabs as $value => $label)
         @php
-            $isActive = $statusFilter === $value;
+            $isActive = ($statusFilter ?? '') === (string) $value;
         @endphp
         <a
             href="{{ $value ? route($route, ['status' => $value]) : route($route) }}"

@@ -1,8 +1,12 @@
-@props(['course', 'href', 'enrollment' => null, 'linkLabel' => 'Lihat Detail'])
+@props(['course', 'href', 'enrollment' => null, 'linkLabel' => 'Lihat Detail', 'image' => null])
 @php($remaining = $course->remainingQuota())
 <article {{ $attributes->class(['kelasin-course-card']) }}>
-    {{-- Area foto kosong. Isi src dan alt gambar di sini saat aset sudah siap. --}}
-    <div class="course-card-media" aria-hidden="true"><span class="course-card-label">KELASIN COURSE</span></div>
+    <div class="course-card-media" @if (! $image) aria-hidden="true" @endif>
+        @if ($image)
+            <img src="{{ $image }}" alt="{{ $course->name }}" loading="lazy" decoding="async">
+        @endif
+        <span class="course-card-label" aria-hidden="true">KELASIN COURSE</span>
+    </div>
     <div class="course-card-content">
         <h3>{{ $course->name }}</h3>
         <dl class="course-card-meta">

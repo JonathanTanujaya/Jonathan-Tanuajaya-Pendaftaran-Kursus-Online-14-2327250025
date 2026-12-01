@@ -5,7 +5,7 @@
 
 @section('content')
     <div
-        class="space-y-6"
+        class="verification-page space-y-6"
         x-data="{
             rejectUrl: '',
             rejectLabel: '',
@@ -42,12 +42,17 @@
                         @forelse ($accounts as $account)
                             <tr class="hover:bg-gray-50/70 dark:hover:bg-white/[0.02]">
                                 <td class="px-5 py-4">
+                                    <div class="verification-person">
+                                        <span class="verification-avatar" aria-hidden="true">{{ Str::upper(Str::substr($account->name, 0, 1)) }}</span>
+                                        <div class="verification-person-copy">
                                     <p class="font-medium text-gray-900 dark:text-white">{{ $account->name }}</p>
                                     <p class="text-xs text-gray-600 dark:text-gray-400">{{ $account->email }}</p>
+                                        </div>
+                                    </div>
                                 </td>
                                 <td class="px-5 py-4 whitespace-nowrap text-gray-600 tabular-nums dark:text-gray-300">{{ $account->phone ?: '-' }}</td>
                                 <td class="px-5 py-4 whitespace-nowrap">
-                                    <x-status-badge :status="$account->account_status" />
+                                    <x-status-badge class="verification-badge" :data-state="$account->account_status->value" :status="$account->account_status" />
                                 </td>
                                 <td class="max-w-xs px-5 py-4 text-xs text-gray-600 dark:text-gray-400">
                                     @if ($account->account_status === \App\Enums\VerificationStatus::REJECTED && $account->rejection_reason)
@@ -67,7 +72,7 @@
                                                 <button
                                                     type="submit"
                                                     :disabled="submitting"
-                                                    class="inline-flex min-h-11 items-center rounded-lg bg-success-700 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-success-800 disabled:opacity-60 sm:min-h-10"
+                                                    class="verification-approve inline-flex min-h-11 items-center rounded-lg bg-success-700 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-success-800 disabled:opacity-60 sm:min-h-10"
                                                 >
                                                     <span x-text="submitting ? 'Memproses...' : 'Setujui'">Setujui</span>
                                                 </button>
@@ -76,7 +81,7 @@
                                             <button
                                                 type="button"
                                                 @click="openReject('{{ route('admin.accounts.reject', $account) }}', @js($account->name))"
-                                                class="inline-flex min-h-11 items-center rounded-lg bg-error-600 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-error-700 sm:min-h-10"
+                                                class="verification-reject inline-flex min-h-11 items-center rounded-lg bg-error-600 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-error-700 sm:min-h-10"
                                             >
                                                 Tolak
                                             </button>

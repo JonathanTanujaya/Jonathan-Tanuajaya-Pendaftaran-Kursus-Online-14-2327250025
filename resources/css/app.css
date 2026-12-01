@@ -5,6 +5,11 @@
 @import './payment.css';
 @import './course-card.css';
 @import './student-dashboard.css';
+@import './student-enrollments.css';
+@import './student-announcements.css';
+@import './admin-dashboard.css';
+@import './verification.css';
+@import './admin-announcements.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';

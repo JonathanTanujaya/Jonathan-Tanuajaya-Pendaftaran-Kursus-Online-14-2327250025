@@ -96,3 +96,31 @@ Modul `resources/js/landing-motion.js` dimuat secara dinamis hanya pada landing 
 | ChatGPT | Implementasi fitur, logika backend, dan debugging | https://chatgpt.com/share/6b0ef230-d1a8-83ec-b728-983da3804f22<br>https://chatgpt.com/s/cx_6b0ef29a16688191af24582455762ab4 |
 | Gemini | Perbaikan tampilan UI/UX, styling Tailwind CSS, dan animasi | https://share.gemini.google/mIaZS8XMJxzi |
 
+
+## Screenshot
+
+### 1. Home
+
+![Home](assets/p1.png)
+
+### 2. Daftar Kelas
+
+![Daftar Kelas](assets/p2.png)
+
+### 3. Cara Pendaftaran
+
+![Cara Pendaftaran](assets/p3.png)
+
+### 4. Login
+
+![Login](assets/p4.png)
+
+### 5. Dashboard Student
+
+![Dashboard Student](assets/p5.png)
+
+### 6. Dashboard Admin
+
+![Dashboard Admin](assets/p6.png)
+
+

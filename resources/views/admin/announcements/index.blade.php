@@ -4,15 +4,14 @@
 @section('page_title', 'Kelola Pengumuman')
 
 @section('content')
-    <div class="space-y-6">
+    <div class="admin-announcements space-y-6">
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
                 <h1 class="text-xl font-semibold text-gray-900 dark:text-white">Daftar Pengumuman</h1>
-                <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Buat, ubah, dan hapus pengumuman untuk peserta Kelasin</p>
             </div>
 
             <a href="{{ route('admin.announcements.create') }}" class="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-700">
-                Buat Pengumuman
+                <span aria-hidden="true" class="announcement-plus">+</span> Buat Pengumuman
             </a>
         </div>
 
@@ -33,14 +32,10 @@
                             <tr class="hover:bg-gray-50/70 dark:hover:bg-white/[0.02]">
                                 <td class="max-w-md px-5 py-4">
                                     <p class="font-semibold text-gray-900 dark:text-white">{{ $announcement->title }}</p>
-                                    <p class="mt-1 line-clamp-2 text-xs text-gray-600 dark:text-gray-400">{{ $announcement->content }}</p>
+                                    <p class="mt-1 line-clamp-3 text-xs text-gray-600 dark:text-gray-400">{{ $announcement->content }}</p>
                                 </td>
                                 <td class="px-5 py-4">
-                                    @if ($announcement->image_path)
-                                        <img src="{{ Storage::url($announcement->image_path) }}" alt="{{ $announcement->title }}" loading="lazy" class="h-12 w-20 rounded-md object-cover">
-                                    @else
-                                        <span class="text-xs text-gray-500 dark:text-gray-400">-</span>
-                                    @endif
+                                    <img src="{{ $announcement->image_path ? Storage::url($announcement->image_path) : asset('images/announcements/z.jpg') }}" alt="{{ $announcement->title }}" loading="lazy" decoding="async" class="admin-announcement-thumbnail">
                                 </td>
                                 <td class="px-5 py-4 whitespace-nowrap text-gray-600 dark:text-gray-300">{{ $announcement->admin->name }}</td>
                                 <td class="px-5 py-4 whitespace-nowrap text-xs text-gray-600 tabular-nums dark:text-gray-400">
@@ -48,8 +43,8 @@
                                 </td>
                                 <td class="px-5 py-4 text-right whitespace-nowrap">
                                     <div class="inline-flex items-center gap-2">
-                                        <a href="{{ route('admin.announcements.edit', $announcement) }}" class="inline-flex min-h-11 items-center rounded-lg border border-gray-200 px-3.5 py-2 text-xs font-medium text-gray-700 transition-colors hover:bg-gray-50 sm:min-h-10 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800">
-                                            Edit
+                                        <a href="{{ route('admin.announcements.edit', $announcement) }}" aria-label="Edit pengumuman: {{ $announcement->title }}" title="Edit pengumuman" class="announcement-edit inline-flex min-h-11 items-center rounded-lg border border-gray-200 px-3.5 py-2 text-xs font-medium text-gray-700 transition-colors hover:bg-gray-50 sm:min-h-10 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800">
+                                            <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 5 5M4 16 16 4a3.5 3.5 0 0 1 5 5L9 21l-6 1 1-6Z"/></svg>
                                         </a>
 
                                         <form
@@ -61,8 +56,8 @@
                                         >
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="inline-flex min-h-11 items-center rounded-lg bg-error-600 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-error-700 sm:min-h-10">
-                                                Hapus
+                                            <button type="submit" aria-label="Hapus pengumuman: {{ $announcement->title }}" title="Hapus pengumuman" class="announcement-delete inline-flex min-h-11 items-center rounded-lg bg-error-600 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-error-700 sm:min-h-10">
+                                                <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>
                                             </button>
                                         </form>
                                     </div>

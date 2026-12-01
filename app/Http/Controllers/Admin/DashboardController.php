@@ -35,6 +35,11 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
-        return view('admin.dashboard', compact('stats', 'recentPendingAccounts'));
+        $recentPendingEnrollments = Enrollment::with(['user', 'course'])
+            ->where('status', VerificationStatus::PENDING)->latest()->take(5)->get();
+        $recentPendingPayments = Payment::with(['enrollment.user', 'enrollment.course'])
+            ->where('status', VerificationStatus::PENDING)->latest()->take(5)->get();
+
+        return view('admin.dashboard', compact('stats', 'recentPendingAccounts', 'recentPendingEnrollments', 'recentPendingPayments'));
     }
 }

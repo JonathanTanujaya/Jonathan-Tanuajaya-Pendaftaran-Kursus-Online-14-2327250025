@@ -144,10 +144,22 @@
             <div class="landing-carousel-stage" tabindex="0" aria-label="Daftar kelas, geser horizontal untuk menjelajahi">
             <div class="landing-marquee-track">
             <div class="landing-courses" id="landing-course-list">
+                @php
+                    $courseImages = collect([
+                        'images/courses/a.jpg',
+                        'images/courses/b.jpg',
+                        'images/courses/c.jpg',
+                        'images/courses/d.jpg',
+                        'images/courses/e.png',
+                    ])->shuffle()->values();
+                @endphp
                 @forelse ($courses as $course)
                     <article class="landing-course">
-                        {{-- Foto kelas sengaja kosong; nanti gunakan :src="Storage::url($course->thumbnail_path)". --}}
-                        <x-landing-media class="landing-course-image" />
+                        <x-landing-media
+                            class="landing-course-image"
+                            :src="asset($courseImages[$loop->index % $courseImages->count()])"
+                            :alt="$course->name"
+                        />
                         <div class="landing-course-body">
                             <h3>{{ $course->name }}</h3>
                             <p class="landing-course-description">{{ Str::limit($course->description, 120) }}</p>

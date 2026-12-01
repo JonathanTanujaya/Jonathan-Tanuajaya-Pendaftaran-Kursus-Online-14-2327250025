@@ -1,0 +1,35 @@
+.admin-overview { --admin-surface: #fff; --admin-border: #e4e8f3; --admin-text: #172033; --admin-muted: #66728b; color: var(--admin-text); }
+.admin-overview-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+.admin-overview h1 { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 650; letter-spacing: -.025em; }
+.admin-primary-button { display: inline-flex; align-items: center; justify-content: center; gap: 18px; min-height: 44px; padding: 11px 20px; border-radius: 12px; background: #2563eb; color: #fff; font-size: .875rem; font-weight: 600; }
+.admin-primary-button:hover { background: #1d4ed8; }
+.admin-primary-button span { font-size: 1.5rem; line-height: 1; }
+.admin-summary-grid, .admin-queue-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.admin-summary-card { display: flex; gap: 20px; align-items: center; padding: 24px; background: var(--admin-surface); border: 1px solid var(--admin-border); border-radius: 16px; }
+.admin-summary-icon { display: grid; place-items: center; flex-shrink: 0; width: 52px; height: 52px; border-radius: 14px; background: #edf3ff; color: #2563eb; }
+.admin-summary-card p { font-size: .9375rem; color: var(--admin-muted); }
+.admin-summary-card strong { display: block; font-size: 2rem; font-weight: 650; line-height: 1.2; margin-top: 6px; }
+.admin-queue-title { font-size: 1.375rem; font-weight: 600; margin: 28px 0 16px; }
+.admin-queue-card { min-width: 0; background: var(--admin-surface); border: 1px solid var(--admin-border); border-radius: 16px; overflow: hidden; }
+.admin-queue-card header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 20px; border-bottom: 1px solid var(--admin-border); }
+.admin-queue-card h3 { font-size: 1.0625rem; font-weight: 600; }
+.admin-queue-card header p { color: var(--admin-muted); font-size: .8125rem; margin-top: 8px; }
+.admin-queue-count { display: inline-flex; justify-content: center; min-width: 24px; padding: 2px 7px; margin-left: 4px; border-radius: 6px; background: #edf3ff; color: #2563eb; font-weight: 600; }
+.admin-outline-button { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 7px 12px; border-radius: 9px; border: 1px solid #b6ceff; color: #2563eb; font-size: .8125rem; font-weight: 500; }
+.admin-outline-button:hover { background: #edf3ff; }
+.admin-queue-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 230px; padding: 28px; text-align: center; color: #829bd0; }
+.admin-queue-empty p { color: var(--admin-muted); font-size: .875rem; line-height: 1.6; margin-top: 16px; max-width: 260px; }
+.admin-queue-list { padding-inline: 20px; }
+.admin-queue-list li { padding-block: 16px; overflow-wrap: anywhere; }
+.admin-queue-list li + li { border-top: 1px solid var(--admin-border); }
+.admin-queue-list strong { display: block; font-size: .9375rem; font-weight: 600; }
+.admin-queue-list p { color: var(--admin-muted); font-size: .875rem; margin-top: 4px; }
+.admin-queue-list time { display: block; color: var(--admin-muted); font-size: .75rem; margin-top: 8px; }
+.admin-payment-amount { display: block; color: #2563eb; font-weight: 600; margin-top: 8px; font-size: .875rem; }
+.dark .admin-overview { --admin-surface: #101828; --admin-border: #30394e; --admin-text: #edf0ff; --admin-muted: #b3bed1; }
+.dark .admin-summary-icon, .dark .admin-queue-count { background: #203253; color: #99bcff; }
+.dark .admin-outline-button { color: #99bcff; border-color: #42639a; }
+.dark .admin-outline-button:hover { background: #203253; }
+.dark .admin-payment-amount { color: #99bcff; }
+@media (max-width: 1199px) { .admin-queue-grid { grid-template-columns: minmax(0, 1fr); } .admin-queue-empty { min-height: 180px; } .admin-summary-card { gap: 12px; padding: 18px; } }
+@media (max-width: 639px) { .admin-summary-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; } .admin-summary-card { padding: 18px 20px; } .admin-overview-heading { margin-bottom: 20px; } }

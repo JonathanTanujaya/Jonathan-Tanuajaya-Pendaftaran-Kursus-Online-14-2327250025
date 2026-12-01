@@ -4,94 +4,55 @@
 @section('page_title', 'Dashboard Admin')
 
 @section('content')
-    <div class="space-y-6">
-        {{-- Antrean Verifikasi Utama --}}
-        <section aria-label="Antrean verifikasi">
-            <h1 class="mb-3 text-base font-semibold text-gray-900 dark:text-white">Antrean Verifikasi</h1>
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
-                <a href="{{ route('admin.accounts.index', ['status' => 'pending']) }}" class="rounded-xl border border-gray-200 bg-white p-5 transition-colors hover:border-brand-300 dark:border-gray-800 dark:bg-gray-900 dark:hover:border-brand-500/40">
-                    <p class="text-xs font-medium text-gray-600 dark:text-gray-400">Akun Menunggu Verifikasi</p>
-                    <p class="mt-2 text-3xl font-semibold text-warning-700 tabular-nums dark:text-warning-500">{{ $stats['pending_accounts'] }}</p>
-                    <p class="mt-2 text-xs font-medium text-brand-600 dark:text-brand-400">Buka daftar akun &rarr;</p>
-                </a>
-
-                <a href="{{ route('admin.enrollments.index', ['status' => 'pending']) }}" class="rounded-xl border border-gray-200 bg-white p-5 transition-colors hover:border-brand-300 dark:border-gray-800 dark:bg-gray-900 dark:hover:border-brand-500/40">
-                    <p class="text-xs font-medium text-gray-600 dark:text-gray-400">Pendaftaran Kelas Pending</p>
-                    <p class="mt-2 text-3xl font-semibold text-brand-600 tabular-nums dark:text-brand-400">{{ $stats['pending_enrollments'] }}</p>
-                    <p class="mt-2 text-xs font-medium text-brand-600 dark:text-brand-400">Buka verifikasi kelas &rarr;</p>
-                </a>
-
-                <a href="{{ route('admin.payments.index', ['status' => 'pending']) }}" class="rounded-xl border border-gray-200 bg-white p-5 transition-colors hover:border-brand-300 dark:border-gray-800 dark:bg-gray-900 dark:hover:border-brand-500/40">
-                    <p class="text-xs font-medium text-gray-600 dark:text-gray-400">Pembayaran Menunggu Verifikasi</p>
-                    <p class="mt-2 text-3xl font-semibold text-warning-700 tabular-nums dark:text-warning-500">{{ $stats['pending_payments'] }}</p>
-                    <p class="mt-2 text-xs font-medium text-brand-600 dark:text-brand-400">Buka bukti pembayaran &rarr;</p>
-                </a>
-            </div>
+    <div class="admin-overview">
+        <div class="admin-overview-heading">
+            <h1>Ringkasan Data Aktif</h1>
+            <a class="admin-primary-button" href="{{ route('admin.announcements.create') }}">Buat Pengumuman Baru <span aria-hidden="true">+</span></a>
+        </div>
+        <section class="admin-summary-grid" aria-label="Ringkasan data aktif">
+            @foreach ([['approved_students', 'Peserta Disetujui', 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3a4 4 0 0 1 0 8m6 10v-2a4 4 0 0 0-3-3.87'], ['active_courses', 'Kelas Aktif', 'm2 8 10-5 10 5-10 5L2 8Zm4 2v7l6 3 6-3v-7'], ['announcements', 'Total Pengumuman', 'm3 10 15-6v16L3 14v-4Zm3 5 2 6h4l-2-5M21 9v6']] as [$key, $label, $icon])
+                <div class="admin-summary-card">
+                    <span class="admin-summary-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{{ $icon }}"/>@if ($key === 'approved_students')<circle cx="9" cy="7" r="4"/>@endif</svg></span>
+                    <div><p>{{ $label }}</p><strong>{{ $stats[$key] }}</strong></div>
+                </div>
+            @endforeach
         </section>
 
-        {{-- Antrean Akun Terbaru + Ringkasan Data Aktif --}}
-        <div class="grid grid-cols-12 gap-6">
-            <section class="col-span-12 rounded-xl border border-gray-200 bg-white p-5 sm:p-6 lg:col-span-8 dark:border-gray-800 dark:bg-gray-900">
-                <div class="mb-4 flex items-center justify-between gap-3">
-                    <h2 class="text-base font-semibold text-gray-900 dark:text-white">Akun Peserta Terbaru Menunggu Verifikasi</h2>
-                    <a href="{{ route('admin.accounts.index') }}" class="shrink-0 text-sm font-medium text-brand-600 hover:text-brand-700 dark:text-brand-400">
-                        Kelola Semua
-                    </a>
-                </div>
-
-                @if ($recentPendingAccounts->isEmpty())
-                    <p class="py-4 text-sm text-gray-600 dark:text-gray-400">Tidak ada akun yang menunggu verifikasi saat ini.</p>
-                @else
-                    <div class="overflow-x-auto">
-                        <table class="min-w-full divide-y divide-gray-200 text-sm dark:divide-gray-800">
-                            <thead>
-                                <tr class="text-left text-xs font-medium text-gray-500 dark:text-gray-400">
-                                    <th class="py-3 pr-4">Nama</th>
-                                    <th class="py-3 pr-4">Email</th>
-                                    <th class="py-3 pr-4">Tanggal Daftar</th>
-                                    <th class="py-3">Status</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
-                                @foreach ($recentPendingAccounts as $account)
-                                    <tr class="hover:bg-gray-50/70 dark:hover:bg-white/[0.02]">
-                                        <td class="py-3 pr-4 font-medium text-gray-900 dark:text-white">{{ $account->name }}</td>
-                                        <td class="py-3 pr-4 text-gray-600 dark:text-gray-300">{{ $account->email }}</td>
-                                        <td class="py-3 pr-4 whitespace-nowrap text-gray-600 tabular-nums dark:text-gray-400">{{ $account->created_at?->translatedFormat('d M Y, H:i') }}</td>
-                                        <td class="py-3 whitespace-nowrap"><x-status-badge :status="$account->account_status" /></td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                @endif
-            </section>
-
-            <aside aria-label="Ringkasan data aktif" class="col-span-12 flex flex-col justify-between rounded-xl border border-gray-200 bg-white p-5 sm:p-6 lg:col-span-4 dark:border-gray-800 dark:bg-gray-900">
-                <div>
-                    <h2 class="text-base font-semibold text-gray-900 dark:text-white">Ringkasan Data Aktif</h2>
-                    <dl class="mt-4 divide-y divide-gray-100 text-sm dark:divide-gray-800">
-                        <div class="flex items-center justify-between py-3">
-                            <dt class="text-gray-600 dark:text-gray-400">Student Disetujui</dt>
-                            <dd class="font-semibold text-success-700 tabular-nums dark:text-success-500">{{ $stats['approved_students'] }}</dd>
+        <h2 class="admin-queue-title">Antrean Verifikasi</h2>
+        <div class="admin-queue-grid">
+            @php
+                $queues = [
+                    ['title' => 'Akun Peserta', 'count' => $stats['pending_accounts'], 'url' => route('admin.accounts.index', ['status' => 'pending']), 'items' => $recentPendingAccounts, 'kind' => 'account', 'empty' => 'Tidak ada akun yang menunggu verifikasi.'],
+                    ['title' => 'Pendaftaran Kelas', 'count' => $stats['pending_enrollments'], 'url' => route('admin.enrollments.index', ['status' => 'pending']), 'items' => $recentPendingEnrollments, 'kind' => 'enrollment', 'empty' => 'Tidak ada pendaftaran kelas yang menunggu verifikasi.'],
+                    ['title' => 'Pembayaran', 'count' => $stats['pending_payments'], 'url' => route('admin.payments.index', ['status' => 'pending']), 'items' => $recentPendingPayments, 'kind' => 'payment', 'empty' => 'Tidak ada pembayaran yang menunggu verifikasi.'],
+                ];
+            @endphp
+            @foreach ($queues as $queue)
+                <section class="admin-queue-card">
+                    <header><div><h3>{{ $queue['title'] }}</h3><p>Menunggu verifikasi <span class="admin-queue-count">{{ $queue['count'] }}</span></p></div><a href="{{ $queue['url'] }}" class="admin-outline-button">Kelola Semua</a></header>
+                    @if ($queue['items']->isEmpty())
+                        <div class="admin-queue-empty">
+                            <svg aria-hidden="true" width="72" height="72" viewBox="0 0 72 72" fill="none"><ellipse cx="36" cy="59" rx="28" ry="6" fill="currentColor" opacity=".09"/><path d="M13 35 24 19h24l11 16v20H13V35Z" fill="currentColor" opacity=".16"/><path d="M13 35h14l5 7h8l5-7h14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m27 10-3-5m12 3V2m9 8 3-5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+                            <p>{{ $queue['empty'] }}</p>
                         </div>
-                        <div class="flex items-center justify-between py-3">
-                            <dt class="text-gray-600 dark:text-gray-400">Kelas Aktif</dt>
-                            <dd class="font-semibold text-gray-900 tabular-nums dark:text-white">{{ $stats['active_courses'] }}</dd>
-                        </div>
-                        <div class="flex items-center justify-between py-3">
-                            <dt class="text-gray-600 dark:text-gray-400">Total Pengumuman</dt>
-                            <dd class="font-semibold text-gray-900 tabular-nums dark:text-white">{{ $stats['announcements'] }}</dd>
-                        </div>
-                    </dl>
-                </div>
-
-                <div class="mt-4 border-t border-gray-100 pt-4 dark:border-gray-800">
-                    <a href="{{ route('admin.announcements.create') }}" class="flex min-h-11 w-full items-center justify-center rounded-lg border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800">
-                        Buat Pengumuman Baru
-                    </a>
-                </div>
-            </aside>
+                    @else
+                        <ul class="admin-queue-list">
+                            @foreach ($queue['items'] as $item)
+                                <li>
+                                    @if ($queue['kind'] === 'account')
+                                        <strong>{{ $item->name }}</strong><p>{{ $item->email }}</p>
+                                    @elseif ($queue['kind'] === 'enrollment')
+                                        <strong>{{ $item->user?->name }}</strong><p>{{ $item->course?->name }}</p>
+                                    @else
+                                        <strong>{{ $item->enrollment?->user?->name }}</strong><p>{{ $item->enrollment?->course?->name }}</p><span class="admin-payment-amount">Rp {{ number_format((float) $item->amount, 0, ',', '.') }}</span>
+                                    @endif
+                                    <time datetime="{{ $item->created_at?->toIso8601String() }}">{{ $item->created_at?->translatedFormat('d M Y, H:i') }}</time>
+                                </li>
+                            @endforeach
+                        </ul>
+                    @endif
+                </section>
+            @endforeach
         </div>
     </div>
 @endsection

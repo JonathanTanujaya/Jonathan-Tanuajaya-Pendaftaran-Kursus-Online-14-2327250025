@@ -4,14 +4,13 @@
 @section('page_title', 'Pendaftaran Kelas Saya')
 
 @section('content')
-    <div class="space-y-6">
+    <div class="student-enrollments space-y-6">
         <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div>
-                <h1 class="text-xl font-semibold text-gray-900 dark:text-white">Status Pendaftaran Kelas</h1>
-                <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Pantau verifikasi kelas dan status pembayaran Anda</p>
+                <h1 class="text-xl font-semibold text-gray-900 dark:text-white">Pendaftaran Saya</h1>
             </div>
             <a href="{{ route('student.courses.index') }}" class="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-700">
-                Jelajahi Kelas
+                Jelajahi Kelas <span aria-hidden="true" class="ml-4">&rarr;</span>
             </a>
         </div>
 
@@ -48,15 +47,17 @@
                                     Rp {{ number_format((float) $enrollment->course->price, 0, ',', '.') }}
                                 </td>
                                 <td class="px-5 py-4 whitespace-nowrap">
-                                    <x-status-badge :status="$enrollment->status" />
+                                    <x-status-badge class="enrollment-status" :data-state="$enrollment->status->value" :status="$enrollment->status" />
                                 </td>
                                 <td class="px-5 py-4">
                                     @if ($payment)
                                         <div class="space-y-1">
-                                            <x-status-badge :status="$payment->status" />
                                             @if ($payment->status === \App\Enums\VerificationStatus::APPROVED)
-                                                <p class="text-xs font-medium text-success-700 dark:text-success-500">Lunas / Pendaftaran Selesai</p>
-                                            @elseif ($payment->status === \App\Enums\VerificationStatus::REJECTED && $payment->rejection_reason)
+                                                <span class="enrollment-status enrollment-paid">Lunas</span>
+                                            @else
+                                                <x-status-badge class="enrollment-status" :data-state="$payment->status->value" :status="$payment->status" />
+                                            @endif
+                                            @if ($payment->status === \App\Enums\VerificationStatus::REJECTED && $payment->rejection_reason)
                                                 <p class="text-xs text-error-700 dark:text-error-400">{{ $payment->rejection_reason }}</p>
                                             @endif
                                         </div>

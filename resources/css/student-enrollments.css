@@ -1,0 +1,30 @@
+.student-enrollments { color: #111a35; }
+.student-enrollments > div:first-child { margin-bottom: 28px; }
+.student-enrollments h1 { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.2; font-weight: 650; letter-spacing: -.025em; }
+.student-enrollments > .overflow-hidden { border-color: #e4e7f2; border-radius: 16px; }
+.student-enrollments table { width: 100%; min-width: 880px; font-size: .9375rem; }
+.student-enrollments thead { background: #f8f9fd; }
+.student-enrollments th { padding: 16px 24px; font-size: .875rem; font-weight: 600; color: #46516b; }
+.student-enrollments td { padding: 18px 24px; }
+.student-enrollments td:first-child { width: 34%; }
+.student-enrollments td:first-child > a { font-size: 1rem; font-weight: 600; line-height: 1.35; }
+.student-enrollments td:first-child > p { margin-top: 4px; font-size: .875rem; }
+.student-enrollments td:nth-child(2) { font-weight: 600; }
+.student-enrollments td:nth-child(4) > span { font-size: .875rem; }
+.student-enrollments a.bg-brand-600, .student-enrollments button.bg-brand-600 { background: #2563eb; min-height: 44px; padding: 11px 22px; border-radius: 12px; font-size: .875rem; font-weight: 600; }
+.student-enrollments a.bg-brand-600:hover, .student-enrollments button.bg-brand-600:hover { background: #1d4ed8; }
+.student-enrollments td:last-child > a.border { min-height: 44px; border-radius: 12px; padding: 11px 20px; font-size: .875rem; font-weight: 600; }
+.student-enrollments .enrollment-status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 9px; font-size: .8125rem; font-weight: 600; line-height: 1.3; }
+.student-enrollments .enrollment-status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+.student-enrollments .enrollment-status[data-state="approved"] { background: #e9edff; color: #253be2; }
+.student-enrollments .enrollment-status[data-state="pending"], .student-enrollments .enrollment-paid { background: #f2e7ff; color: #7e22ce; }
+.dark .student-enrollments { color: #edf0ff; }
+.dark .student-enrollments > .overflow-hidden { border-color: #30394e; }
+.dark .student-enrollments thead { background: #20283b; }
+.dark .student-enrollments th { color: #c2cbe0; }
+.dark .student-enrollments .enrollment-status[data-state="approved"] { background: #26325b; color: #aabaff; }
+.dark .student-enrollments .enrollment-status[data-state="pending"], .dark .student-enrollments .enrollment-paid { background: #38234d; color: #d9b0ff; }
+@media (max-width: 639px) {
+    .student-enrollments > div:first-child { margin-bottom: 20px; }
+    .student-enrollments th, .student-enrollments td { padding: 14px 16px; }
+}

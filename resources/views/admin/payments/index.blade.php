@@ -5,7 +5,7 @@
 
 @section('content')
     <div
-        class="space-y-6"
+        class="verification-page space-y-6"
         x-data="{
             rejectUrl: '',
             rejectLabel: '',
@@ -42,8 +42,13 @@
                         @forelse ($payments as $payment)
                             <tr class="hover:bg-gray-50/70 dark:hover:bg-white/[0.02]">
                                 <td class="px-5 py-4">
+                                    <div class="verification-person">
+                                        <span class="verification-avatar" aria-hidden="true">{{ Str::upper(Str::substr($payment->enrollment->user->name, 0, 1)) }}</span>
+                                        <div class="verification-person-copy">
                                     <p class="font-medium text-gray-900 dark:text-white">{{ $payment->enrollment->user->name }}</p>
                                     <p class="text-xs text-gray-600 dark:text-gray-400">{{ $payment->enrollment->course->name }}</p>
+                                        </div>
+                                    </div>
                                 </td>
                                 <td class="px-5 py-4">
                                     <p class="font-semibold text-gray-900 tabular-nums dark:text-white">
@@ -54,7 +59,7 @@
                                     </p>
                                 </td>
                                 <td class="px-5 py-4 whitespace-nowrap">
-                                    <x-status-badge :status="$payment->status" />
+                                    <x-status-badge class="verification-badge" :data-state="$payment->status->value" :status="$payment->status" />
                                 </td>
                                 <td class="max-w-xs px-5 py-4 text-xs text-gray-600 dark:text-gray-400">
                                     @if ($payment->status === \App\Enums\VerificationStatus::REJECTED && $payment->rejection_reason)
@@ -75,7 +80,7 @@
                                             <form method="POST" action="{{ route('admin.payments.approve', $payment) }}" x-data="{ submitting: false }" @submit="submitting = true">
                                                 @csrf
                                                 @method('PATCH')
-                                                <button type="submit" :disabled="submitting" class="inline-flex min-h-11 items-center rounded-lg bg-success-700 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-success-800 disabled:opacity-60 sm:min-h-10">
+                                                <button type="submit" :disabled="submitting" class="verification-approve inline-flex min-h-11 items-center rounded-lg bg-success-700 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-success-800 disabled:opacity-60 sm:min-h-10">
                                                     <span x-text="submitting ? 'Memproses...' : 'Setujui'">Setujui</span>
                                                 </button>
                                             </form>
@@ -83,7 +88,7 @@
                                             <button
                                                 type="button"
                                                 @click="openReject('{{ route('admin.payments.reject', $payment) }}', @js($payment->enrollment->user->name . ' · Rp ' . number_format((float) $payment->amount, 0, ',', '.')))"
-                                                class="inline-flex min-h-11 items-center rounded-lg bg-error-600 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-error-700 sm:min-h-10"
+                                                class="verification-reject inline-flex min-h-11 items-center rounded-lg bg-error-600 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-error-700 sm:min-h-10"
                                             >
                                                 Tolak
                                             </button>

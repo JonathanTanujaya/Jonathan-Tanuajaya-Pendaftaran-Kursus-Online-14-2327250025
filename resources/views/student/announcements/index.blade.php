@@ -4,10 +4,9 @@
 @section('page_title', 'Pengumuman')
 
 @section('content')
-    <div class="mx-auto max-w-4xl space-y-6">
+    <div class="student-announcements space-y-6">
         <div>
             <h1 class="text-xl font-semibold text-gray-900 dark:text-white">Pengumuman Kelasin</h1>
-            <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Informasi terbaru untuk seluruh calon peserta dan peserta kursus</p>
         </div>
 
         @if ($announcements->isEmpty())
@@ -18,17 +17,18 @@
             <div class="divide-y divide-gray-200 rounded-xl border border-gray-200 bg-white dark:divide-gray-800 dark:border-gray-800 dark:bg-gray-900">
                 @foreach ($announcements as $announcement)
                     <article class="flex flex-col gap-5 p-6 sm:flex-row sm:items-start">
-                        @if ($announcement->image_path)
-                            <div class="aspect-video w-full shrink-0 overflow-hidden rounded-lg bg-gray-100 sm:w-56 dark:bg-gray-800">
-                                <img src="{{ Storage::url($announcement->image_path) }}" alt="{{ $announcement->title }}" loading="lazy" class="h-full w-full object-cover">
-                            </div>
-                        @endif
+                        <div class="announcement-image" style="background-image: url('{{ asset('images/z.jpg') }}')">
+                            @if ($announcement->image_path)
+                                <img src="{{ Storage::url($announcement->image_path) }}" alt="{{ $announcement->title }}" loading="lazy" decoding="async">
+                            @endif
+                        </div>
 
                         <div class="min-w-0 flex-1">
                             <div class="flex flex-wrap items-center gap-2 text-xs text-gray-600 dark:text-gray-400">
-                                <span class="tabular-nums">{{ $announcement->created_at?->translatedFormat('d M Y, H:i') }}</span>
+                                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 11h18M8 15h2"/></svg>
+                                <time datetime="{{ $announcement->created_at?->toIso8601String() }}" class="tabular-nums">{{ $announcement->created_at?->translatedFormat('d M Y, H:i') }}</time>
                                 <span aria-hidden="true">&bull;</span>
-                                <span>Oleh {{ $announcement->admin->name }}</span>
+                                <span class="announcement-author">Oleh {{ $announcement->admin?->name ?? 'Administrator Kelasin' }}</span>
                             </div>
 
                             <h2 class="mt-2 text-lg font-semibold text-gray-900 dark:text-white">

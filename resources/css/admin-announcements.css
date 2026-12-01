@@ -1,0 +1,64 @@
+.admin-announcements > div:first-child { margin-bottom: 28px; }
+.admin-announcements h1 { font-size: clamp(1.5rem, 2.3vw, 1.875rem); font-weight: 650; letter-spacing: -.025em; }
+.admin-announcements > div:first-child > a { gap: 14px; min-height: 46px; padding: 12px 22px; border-radius: 12px; background: #2563eb; font-weight: 600; }
+.admin-announcements > div:first-child > a:hover { background: #1d4ed8; }
+.admin-announcements .announcement-plus { font-size: 1.5rem; line-height: 1; font-weight: 400; }
+.admin-announcements > .overflow-hidden { border-color: #e3eafa; border-radius: 16px; }
+.admin-announcements table { width: 100%; min-width: 900px; }
+.admin-announcements thead { background: #f6f8ff; }
+.admin-announcements th { padding: 17px 24px; font-size: .875rem; font-weight: 600; color: #53637f; }
+.admin-announcements td { padding: 22px 24px; font-size: .875rem; }
+.admin-announcements tbody tr { border-color: #e9edf7; }
+.admin-announcements td:first-child { width: 43%; max-width: 520px; }
+.admin-announcements td:first-child p:first-child { font-size: 1.0625rem; line-height: 1.35; font-weight: 600; letter-spacing: -.015em; }
+.admin-announcements td:first-child p + p { margin-top: 7px; font-size: .875rem; line-height: 1.5; overflow-wrap: anywhere; }
+.admin-announcements .admin-announcement-thumbnail { display: block; width: 120px; height: 72px; max-width: none; object-fit: cover; border-radius: 10px; background: #eeedff; }
+.admin-announcements .announcement-edit, .admin-announcements .announcement-delete { display: inline-flex; justify-content: center; align-items: center; width: 42px; min-height: 42px; padding: 8px; border-radius: 11px; border: 1px solid; }
+.admin-announcements .announcement-edit { color: #2563eb; border-color: #dce6ff; background: #f7f9ff; }
+.admin-announcements .announcement-edit:hover { background: #eaf1ff; }
+.admin-announcements .announcement-delete { color: #dc3545; border-color: #ffe0e5; background: #fff4f5; }
+.admin-announcements .announcement-delete:hover { background: #ffe5e9; }
+.dark .admin-announcements > .overflow-hidden { border-color: #30394e; }
+.dark .admin-announcements thead { background: #192236; }
+.dark .admin-announcements th { color: #b6c4de; }
+.dark .admin-announcements tbody tr { border-color: #293246; }
+.dark .admin-announcements .announcement-edit { color: #aac6ff; border-color: #354b71; background: #203253; }
+.dark .admin-announcements .announcement-edit:hover { background: #2b4167; }
+.dark .admin-announcements .announcement-delete { color: #ffacb9; border-color: #623044; background: #3c2431; }
+.dark .admin-announcements .announcement-delete:hover { background: #512d3b; }
+@media (max-width: 639px) { .admin-announcements th, .admin-announcements td { padding: 16px; } .admin-announcements > div:first-child { margin-bottom: 20px; } }
+
+.announcement-editor h1 { font-size: clamp(1.5rem, 2.3vw, 1.875rem); font-weight: 650; letter-spacing: -.025em; margin-bottom: 28px; }
+.announcement-form-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr); gap: 18px; align-items: stretch; }
+.announcement-fields, .announcement-upload-panel { min-width: 0; padding: 24px; border: 1px solid #e0e5ef; border-radius: 16px; background: #fff; }
+.announcement-fields label, .announcement-upload-title { display: block; font-size: .9375rem; font-weight: 600; margin-bottom: 10px; }
+.announcement-fields input, .announcement-fields textarea { border-color: #d4dbea; border-radius: 11px; font-size: .9375rem; }
+.announcement-fields textarea { min-height: 180px; resize: vertical; }
+.announcement-dropzone { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px 16px; border: 2px dashed #d1d9e9; border-radius: 13px; text-align: center; color: #56647b; font-size: .875rem; }
+.announcement-dropzone:focus-within { outline: 2px solid #2563eb; outline-offset: 3px; }
+.announcement-dropzone input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.announcement-upload-icon { display: grid; place-items: center; width: 46px; height: 46px; background: #edf3ff; color: #2563eb; border-radius: 12px; }
+.announcement-dropzone strong { color: #2563eb; }
+.announcement-preview-title { font-size: .875rem; font-weight: 600; color: #52617a; margin: 20px 0 10px; }
+.announcement-image-preview { min-height: 130px; display: grid; place-items: center; overflow: hidden; border: 1px solid #dce2ed; border-radius: 12px; background: #f8f9fc; color: #8895a8; }
+.announcement-image-preview > div { padding: 20px; text-align: center; }
+.announcement-image-preview svg { margin: 0 auto 12px; }
+.announcement-image-preview p { color: #617089; font-size: .8125rem; }
+.announcement-image-preview img { width: 100%; max-height: 190px; object-fit: contain; }
+.announcement-file-name { overflow-wrap: anywhere; font-size: .75rem; color: #617089; margin-top: 8px; }
+.announcement-form-actions { display: grid; gap: 10px; margin-top: 24px; }
+.announcement-form-actions a, .announcement-form-actions button { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 16px; border-radius: 11px; font-size: .9375rem; font-weight: 600; }
+.announcement-form-actions a { border: 1px solid #cdd6e5; color: #52617a; }
+.announcement-form-actions button { background: #2563eb; color: #fff; }
+.announcement-form-actions button:hover { background: #1d4ed8; }
+.announcement-form-actions button:disabled { opacity: .6; cursor: wait; }
+.dark .announcement-fields, .dark .announcement-upload-panel { background: #101828; border-color: #30394e; }
+.dark .announcement-fields input, .dark .announcement-fields textarea { border-color: #3c465b; }
+.dark .announcement-dropzone { color: #b6c4de; border-color: #465570; }
+.dark .announcement-upload-icon { background: #243657; color: #a7c5ff; }
+.dark .announcement-dropzone strong { color: #a7c5ff; }
+.dark .announcement-preview-title, .dark .announcement-file-name, .dark .announcement-image-preview p { color: #b6c4de; }
+.dark .announcement-image-preview { background: #192236; border-color: #30394e; }
+.dark .announcement-form-actions a { color: #c4cfe1; border-color: #465570; }
+@media (max-width: 1023px) { .announcement-form-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 639px) { .announcement-fields, .announcement-upload-panel { padding: 18px; } .announcement-editor h1 { margin-bottom: 20px; } }

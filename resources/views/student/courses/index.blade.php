@@ -18,13 +18,27 @@
                 Belum ada kelas aktif saat ini.
             </div>
         @else
+            @php
+                $courseImages = collect([
+                    'images/courses/a.jpg',
+                    'images/courses/b.jpg',
+                    'images/courses/c.jpg',
+                    'images/courses/d.jpg',
+                    'images/courses/e.png',
+                ])->shuffle()->values();
+            @endphp
             <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                 @foreach ($courses as $course)
                     @php
                         $remaining = $course->remainingQuota();
                         $enrollment = $userEnrollments->get($course->id);
                     @endphp
-                    <x-course-card :course="$course" :enrollment="$enrollment" :href="route('student.courses.show', $course)" />
+                    <x-course-card
+                        :course="$course"
+                        :enrollment="$enrollment"
+                        :href="route('student.courses.show', $course)"
+                        :image="asset($courseImages[$loop->index % $courseImages->count()])"
+                    />
                 @endforeach
             </div>
 

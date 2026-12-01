@@ -60,7 +60,7 @@
 @media (max-width: 1023px) { .login-page { padding: 24px; } .login-shell { min-height: 580px; grid-template-columns: 1fr 1fr; padding: 12px; } .login-form-panel { padding-inline: 20px; } .login-visual { min-height: 540px; } .login-visual-copy h2 { font-size: 2.5rem; } }
 @media (max-width: 767px) { .login-page { padding: 0; background: var(--login-surface); } .login-shell { display: block; padding: 0; min-height: 0; } .login-form-panel { min-height: 0; padding: 16px 24px; } .login-form-content { padding-block: 20px; } .login-visual { display: none; } .login-form-content h1 { font-size: 1.875rem; } .login-footer { text-align: center; } .register-row { grid-template-columns: 1fr; gap: 14px; } }
 
-/* Login-specific layout; registration retains its existing styles. */
+/* Shared login and registration layout. */
 .login-redesign { background: #f9faff; padding: clamp(16px, 3vw, 40px); }
 .login-redesign .login-shell { width: min(1200px, 100%); min-height: 0; padding: 28px; gap: 36px; border: 1px solid #e0e3fa; border-radius: 24px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .login-redesign .login-form-panel { padding: 12px 24px; justify-content: center; }
@@ -105,4 +105,21 @@
     .login-redesign .login-brand { margin-bottom: 24px; }
     .login-redesign .login-visual { display: none; }
     .login-redesign .login-form-content h1 { font-size: 1.875rem; }
+}
+
+/* Registration uses the same compact form width and illustration as login. */
+.register-redesign .login-brand { margin-bottom: 18px; }
+.register-redesign .login-form-content h1 { font-size: clamp(1.5rem, 2.2vw, 1.875rem); }
+.register-redesign .login-form-content form { margin-top: 18px; }
+.register-redesign .register-row { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+.register-redesign .login-field label { margin-bottom: 4px; }
+.register-redesign .login-field input { min-height: 44px; padding-block: 9px; }
+.register-redesign .login-submit { margin-top: 18px; }
+.register-redesign .login-register { margin-top: 12px; }
+@media (max-height: 740px) and (min-width: 768px) {
+    .register-redesign .login-shell { padding-block: 16px; }
+    .register-redesign .login-form-panel { padding-block: 0; }
+    .register-redesign .login-brand { margin-bottom: 12px; }
+    .register-redesign .login-intro { margin-top: 6px; }
+    .register-redesign .register-row { margin-top: 10px; gap: 10px; }
 }

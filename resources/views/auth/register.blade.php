@@ -3,12 +3,15 @@
 @section('title', 'Daftar Akun | ' . config('app.name', 'Kelasin'))
 
 @section('content')
-    <div class="login-page">
+    <div class="login-page login-redesign register-redesign">
         <div class="login-shell">
             <section class="login-form-panel" aria-labelledby="register-heading">
-                <a href="{{ route('home') }}" class="login-back">Kembali ke Beranda</a>
                 <div class="login-form-content register-form-content">
-                    <h1 id="register-heading">Buat akun baru.</h1>
+                    <a href="{{ route('home') }}" class="login-brand" aria-label="Kelasin, halaman beranda">
+                        <img src="{{ asset('images/logo.png') }}" alt="Kelasin" class="h-9 w-auto dark:rounded-lg dark:bg-white/95 dark:px-2.5 dark:py-1">
+                    </a>
+                    <h1 id="register-heading">Mulai Belajar Bersama Kelasin</h1>
+                    <p class="login-intro">Buat akun dan mulai perjalanan belajarmu.</p>
 
                     <form method="POST" action="{{ route('register.store') }}" x-data="{ submitting: false, showPassword: false }" @submit="submitting = true">
                         @csrf
@@ -46,31 +49,19 @@
                             </div>
                         </div>
 
-                        <button type="submit" class="login-submit" :disabled="submitting"><span x-text="submitting ? 'Memproses...' : 'Daftar Akun'">Daftar Akun</span></button>
+                        <button type="submit" class="login-submit" :disabled="submitting"><span x-text="submitting ? 'Memproses...' : 'Daftar Akun'">Daftar Akun</span><span aria-hidden="true">&rarr;</span></button>
                     </form>
                     <p class="login-register">Sudah punya akun? <a href="{{ route('login') }}">Masuk di sini</a></p>
                 </div>
-                <p class="login-footer">&copy; {{ date('Y') }} Kelasin</p>
             </section>
 
             <aside class="login-visual" aria-label="Pendaftaran akun Kelasin">
-                {{-- Area foto kosong sesuai permintaan. Tambahkan img berkelas login-photo saat foto siap. --}}
-                <div class="login-mosaic" aria-hidden="true">
-                    <span class="mosaic-arch"></span><span class="mosaic-disc"></span><span></span><span class="mosaic-rings"></span>
-                    <span class="mosaic-quarter"></span><span></span><span class="mosaic-arch"></span><span></span>
-                    <span></span><span class="mosaic-rings"></span><span></span><span class="mosaic-disc"></span>
-                    <span class="mosaic-disc"></span><span></span><span class="mosaic-quarter"></span><span></span>
-                    <span class="mosaic-quarter"></span><span class="mosaic-arch"></span><span></span><span class="mosaic-rings"></span>
-                </div>
+                <img src="{{ asset('images/auth/6.jpg') }}" class="login-photo" alt="" decoding="async">
                 <div class="login-visual-copy">
-                    <a href="{{ route('home') }}" class="register-visual-brand" aria-label="Kelasin, halaman beranda">
-                        <img src="{{ asset('images/logo.png') }}" alt="Kelasin" class="h-8 w-auto dark:rounded-lg dark:bg-white/95 dark:px-2.5 dark:py-1">
-                    </a>
-                    <span class="block">Langkah pertama.</span>
-                    <h2>Satu akun,<br>akses semua kelas.</h2>
-                    <p>Lengkapi data dirimu untuk mulai belajar. Akun diverifikasi Admin sebelum memilih kelas dan mengirim bukti pembayaran.</p>
+                    <span>Belajar di Kelasin</span>
+                    <h2>Satu Akun, Banyak Kesempatan Belajar</h2>
+                    <p>Temukan kelas sesuai minatmu dan kembangkan kemampuan bersama Kelasin. Akunmu akan diverifikasi admin sebelum mendaftar kelas.</p>
                 </div>
-                <span class="login-visual-caption">Tahap verifikasi: Akun &rarr; Kelas &rarr; Pembayaran</span>
             </aside>
         </div>
     </div>
