@@ -55,7 +55,7 @@ Detail skema dan ERD ada di [docs/DATABASE.md](docs/DATABASE.md).
 ## Instalasi
 
 ```bash
-git clone <url-repo-ini>
+git clone https://github.com/JonathanTanujaya/Jonathan-Tanuajaya-Pendaftaran-Kursus-Online-14-2327250025
 cd Jonathan-Tanuajaya-Pendaftaran-Kursus-Online-14-2327250025
 composer install
 npm install
@@ -87,3 +87,12 @@ php artisan serve
 - `lenis`: smooth scroll yang disinkronkan dengan ticker GSAP.
 
 Modul `resources/js/landing-motion.js` dimuat secara dinamis hanya pada landing page. Carousel memiliki tombol sebelumnya/berikutnya, keyboard panah kiri/kanan, dan mode Lihat Semua Kelas. Pada prefers-reduced-motion, halaman menggunakan scroll native dan katalog grid tanpa animasi. Katalog juga tetap dapat dibaca jika JavaScript tidak aktif atau jumlah kelas kurang dari tiga. Gambar tetap berupa placeholder sesuai permintaan.
+
+## Penggunaan AI
+
+| Tools AI | Dipakai untuk | Link percakapan |
+|---|---|---|
+| Claude | Perancangan kebutuhan, arsitektur, dan dokumentasi | https://claude.ai/share/6586c01a-21bd-4929-8bc6-cbbde94a83bf |
+| ChatGPT | Implementasi fitur, logika backend, dan debugging | https://chatgpt.com/share/6b0ef230-d1a8-83ec-b728-983da3804f22<br>https://chatgpt.com/s/cx_6b0ef29a16688191af24582455762ab4 |
+| Gemini | Perbaikan tampilan UI/UX, styling Tailwind CSS, dan animasi | https://share.gemini.google/mIaZS8XMJxzi |
+
