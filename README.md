@@ -123,4 +123,6 @@ Modul `resources/js/landing-motion.js` dimuat secara dinamis hanya pada landing 
 
 ![Dashboard Admin](assets/p6.png)
 
+### 7. Dashboard Admin
 
+![Hasil perbaikan issue](assets/image.png)

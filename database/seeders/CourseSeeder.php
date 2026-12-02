@@ -15,6 +15,7 @@ class CourseSeeder extends Seeder
             [
                 'name' => 'Pengembangan Web Laravel Fullstack',
                 'slug' => 'pengembangan-web-laravel-fullstack',
+                'level' => 'Menengah',
                 'description' => 'Pelajari arsitektur MVC, Blade, Eloquent ORM, autentikasi, otorisasi, dan pengujian fitur menggunakan Laravel untuk membangun aplikasi web siap produksi.',
                 'price' => 450000.00,
                 'quota' => 20,
@@ -27,6 +28,7 @@ class CourseSeeder extends Seeder
             [
                 'name' => 'Desain Antarmuka UI/UX Modern',
                 'slug' => 'desain-antarmuka-ui-ux-modern',
+                'level' => 'Pemula',
                 'description' => 'Kuasai prinsip hierarki visual, sistem desain, komponen responsif, dan prototipe interaktif untuk aplikasi web dan mobile.',
                 'price' => 350000.00,
                 'quota' => 15,
@@ -39,6 +41,7 @@ class CourseSeeder extends Seeder
             [
                 'name' => 'Basis Data MySQL dan Optimasi Query',
                 'slug' => 'basis-data-mysql-optimasi-query',
+                'level' => 'Lanjut',
                 'description' => 'Rancang skema relasional yang solid, normalisasi, indexing, transaksi ACID, serta penguncian baris untuk mencegah race condition.',
                 'price' => 300000.00,
                 'quota' => 25,
@@ -51,6 +54,7 @@ class CourseSeeder extends Seeder
             [
                 'name' => 'Frontend Interaktif Tailwind CSS & Alpine.js',
                 'slug' => 'frontend-tailwind-alpine',
+                'level' => 'Menengah',
                 'description' => 'Bangun antarmuka admin dan landing page responsif dengan Tailwind CSS v4 serta interaktivitas ringan memakai Alpine.js.',
                 'price' => 275000.00,
                 'quota' => 20,
@@ -63,6 +67,7 @@ class CourseSeeder extends Seeder
             [
                 'name' => 'Pengujian Aplikasi & Quality Assurance',
                 'slug' => 'pengujian-aplikasi-quality-assurance',
+                'level' => 'Menengah',
                 'description' => 'Susun skenario uji UAT, feature test otomatis menggunakan Pest, validasi keamanan input, dan pelaporan bug terstruktur.',
                 'price' => 400000.00,
                 'quota' => 12,

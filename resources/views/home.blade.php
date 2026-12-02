@@ -162,6 +162,7 @@
                         />
                         <div class="landing-course-body">
                             <h3>{{ $course->name }}</h3>
+                            <x-course-level-badge :level="$course->level" />
                             <p class="landing-course-description">{{ Str::limit($course->description, 120) }}</p>
                             <dl class="landing-course-details">
                                 <div><dt>Jadwal</dt><dd>{{ $course->schedule }}</dd></div>

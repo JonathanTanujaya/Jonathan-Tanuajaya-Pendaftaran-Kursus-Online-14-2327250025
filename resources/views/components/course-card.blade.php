@@ -9,6 +9,7 @@
     </div>
     <div class="course-card-content">
         <h3>{{ $course->name }}</h3>
+        <x-course-level-badge :level="$course->level" />
         <dl class="course-card-meta">
             <div><dt>Jadwal</dt><dd>{{ $course->schedule }}</dd></div>
             <div><dt>Sisa kuota</dt><dd>{{ $remaining }} / {{ $course->quota }} kursi</dd></div>

@@ -23,6 +23,7 @@ class Course extends Model
         'name',
         'slug',
         'description',
+        'level',
         'price',
         'quota',
         'schedule',
@@ -35,6 +36,7 @@ class Course extends Model
      * @var array<string, mixed>
      */
     protected $attributes = [
+        'level' => 'Pemula',
         'status' => CourseStatus::ACTIVE->value,
     ];
 
